@@ -2,25 +2,28 @@
 
 A 60-minute hands-on AI workshop and student toolkit for grades 9 through 12 (ages 14 to 18). Students use reusable prompt **Recipes** to turn verified class notes into playable HTML simulations, printable A4 exam posters, two-host audio study guides, and no-spoilers Socratic practice sessions.
 
+**Live Workshop Hub:** [https://aarora79.github.io/high-school-ai/](https://aarora79.github.io/high-school-ai/)
+
 ## Live Workshop Kit
 
-Every web asset in this repository is self-contained HTML, CSS, SVG, and vanilla JavaScript with zero build step, paired with ready-to-print PDF exports (`https://aarora79.github.io/high-school-ai/`):
+Every web asset in this repository is self-contained HTML, CSS, SVG, and vanilla JavaScript with zero build step, paired with ready-to-print PDF exports.
 
-| File | Purpose |
-| :--- | :--- |
-| **[`index.html`](index.html)** | **Student Companion Hub (QR Landing Page):** Interactive topic picker across grades 9-12 STEM and humanities, live auto-filled copy-paste Recipes, a built-in browser HTML runner for locked-down Chromebooks, and free study tool links. |
-| **[`slides.html`](slides.html) & [`slides.pdf`](slides.pdf)** | **16:9 Presenter Slide Deck (Meru Colour System):** 14-slide browser deck (`ArrowRight` / `ArrowLeft`, `N` for speaker notes, interactive "Spot the Two AI Lies" warmup on Slide 7) plus clickable PDF export. |
-| **[`handout.html`](handout.html) & [`handout.pdf`](handout.pdf)** | **Two-Page Printable A4 Poster & Student Handout (Meru Poster System):** Front-and-back A4 sheet with embedded fonts, study-loop architecture diagram, all three Recipes, the four-tool free stack, and clickable PDF links. |
-| **[`examples/projectile-motion-explainer.html`](examples/projectile-motion-explainer.html)** | **Sample Pre-Built High School Explainer:** Interactive AP Physics Projectile Motion simulator built with Recipe 1 (speed, angle, and planetary-gravity sliders, live velocity vectors, air-drag toggle, worked numbers before formulas, Top 3 Exam Traps, and a 3-question quiz). |
-| **[`flyers/`](flyers/)** | **Printable US Letter Event Flyers (HTML + Clickable PDF):** Three date variants for January and February 2027 (`flyer-2027-01-04`, `flyer-2027-01-20`, `flyer-2027-02-03` at 6:00 p.m.). |
+> **Note on clickable PDF links:** GitHub's `blob/main/*.pdf` code viewer flattens PDF pages into static images and disables hyperlinks. Use the **Live Web / Clickable PDF** links below (served via GitHub Pages) or download the `.pdf` files and open them in Chrome, Safari, or Preview so every link and QR card is clickable.
+
+| Asset | Live Web / Clickable PDF | Repo Source | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Student Companion Hub** | [**Open Hub**](https://aarora79.github.io/high-school-ai/) | [`index.html`](index.html) | Interactive topic picker across grades 9-12 STEM and humanities, auto-filled copy-paste Recipes, built-in Chromebook HTML runner, and free study tool links. |
+| **16:9 Presenter Slide Deck** | [**Live Slides**](https://aarora79.github.io/high-school-ai/slides.html) · [**Clickable PDF**](https://aarora79.github.io/high-school-ai/slides.pdf) | [`slides.html`](slides.html) · [`slides.pdf`](slides.pdf) | 14-slide deck in the Meru colour system (`ArrowRight` / `ArrowLeft`, `N` for speaker notes, interactive "Spot the Two AI Lies" warmup on Slide 7). |
+| **Two-Page A4 Poster & Handout** | [**Live Poster**](https://aarora79.github.io/high-school-ai/handout.html) · [**Clickable PDF**](https://aarora79.github.io/high-school-ai/handout.pdf) | [`handout.html`](handout.html) · [`handout.pdf`](handout.pdf) | Front-and-back A4 poster in the Meru poster system with embedded fonts, study-loop diagram, all three Recipes, and the four-tool free stack. |
+| **Sample Physics Explainer** | [**Open Physics Lab**](https://aarora79.github.io/high-school-ai/examples/projectile-motion-explainer.html) | [`examples/projectile-motion-explainer.html`](examples/projectile-motion-explainer.html) | Interactive AP Physics Projectile Motion simulator built with Recipe 1 (speed, angle, and gravity sliders, live velocity vectors, air-drag toggle, Top 3 Exam Traps, and quiz). |
 
 ## Event Flyer Options (`flyers/`)
 
-| Date Option | HTML Source | Clickable Print PDF |
-| :--- | :--- | :--- |
-| **Monday, Jan 4, 2027 · 6 to 7 p.m.** | [`flyers/flyer-2027-01-04.html`](flyers/flyer-2027-01-04.html) | [`flyers/flyer-2027-01-04.pdf`](flyers/flyer-2027-01-04.pdf) |
-| **Wednesday, Jan 20, 2027 · 6 to 7 p.m.** | [`flyers/flyer-2027-01-20.html`](flyers/flyer-2027-01-20.html) | [`flyers/flyer-2027-01-20.pdf`](flyers/flyer-2027-01-20.pdf) |
-| **Wednesday, Feb 3, 2027 · 6 to 7 p.m.** | [`flyers/flyer-2027-02-03.html`](flyers/flyer-2027-02-03.html) | [`flyers/flyer-2027-02-03.pdf`](flyers/flyer-2027-02-03.pdf) |
+| Date Option | Live HTML | Clickable Print PDF | Repo Files |
+| :--- | :--- | :--- | :--- |
+| **Monday, Jan 4, 2027 · 6 to 7 p.m.** | [Open HTML](https://aarora79.github.io/high-school-ai/flyers/flyer-2027-01-04.html) | [**Open Clickable PDF**](https://aarora79.github.io/high-school-ai/flyers/flyer-2027-01-04.pdf) | [`flyer-2027-01-04.html`](flyers/flyer-2027-01-04.html) · [`.pdf`](flyers/flyer-2027-01-04.pdf) |
+| **Wednesday, Jan 20, 2027 · 6 to 7 p.m.** | [Open HTML](https://aarora79.github.io/high-school-ai/flyers/flyer-2027-01-20.html) | [**Open Clickable PDF**](https://aarora79.github.io/high-school-ai/flyers/flyer-2027-01-20.pdf) | [`flyer-2027-01-20.html`](flyers/flyer-2027-01-20.html) · [`.pdf`](flyers/flyer-2027-01-20.pdf) |
+| **Wednesday, Feb 3, 2027 · 6 to 7 p.m.** | [Open HTML](https://aarora79.github.io/high-school-ai/flyers/flyer-2027-02-03.html) | [**Open Clickable PDF**](https://aarora79.github.io/high-school-ai/flyers/flyer-2027-02-03.pdf) | [`flyer-2027-02-03.html`](flyers/flyer-2027-02-03.html) · [`.pdf`](flyers/flyer-2027-02-03.pdf) |
 
 ## Further Open-Source Learning Paths
 
@@ -36,16 +39,6 @@ Open `index.html` directly in any modern browser, or start a local static server
 
 ```sh
 python3 -m http.server 8000
-```
-
-To regenerate PDFs with clickable links via headless Chrome on macOS:
-
-```sh
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
-  --no-pdf-header-footer --print-to-pdf=slides.pdf "file://$PWD/slides.html"
-
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
-  --no-pdf-header-footer --print-to-pdf=handout.pdf "file://$PWD/handout.html"
 ```
 
 ## License
