@@ -19,7 +19,9 @@ Every web asset in this repository is self-contained HTML, CSS, SVG, and vanilla
 | **Student Companion Hub** | [**Open Hub**](https://aarora79.github.io/high-school-ai/) | [`index.html`](index.html) | Interactive topic picker across grades 9-12 STEM and humanities, auto-filled copy-paste Recipes, built-in Chromebook HTML runner, and free study tool links. |
 | **16:9 Presenter Slide Deck** | [**Live Slides**](https://aarora79.github.io/high-school-ai/slides.html) · [**Clickable PDF**](https://aarora79.github.io/high-school-ai/slides.pdf) | [`slides.html`](slides.html) · [`slides.pdf`](slides.pdf) | 14-slide deck in the Meru colour system (`ArrowRight` / `ArrowLeft`, `N` for speaker notes, interactive "Spot the Two AI Lies" warmup on Slide 7). |
 | **Two-Page A4 Poster & Handout** | [**Live Poster**](https://aarora79.github.io/high-school-ai/handout.html) · [**Clickable PDF**](https://aarora79.github.io/high-school-ai/handout.pdf) | [`handout.html`](handout.html) · [`handout.pdf`](handout.pdf) | Front-and-back A4 poster in the Meru poster system with embedded fonts, study-loop diagram, all three Recipes, and the four-tool free stack. |
-| **Sample Physics Explainer** | [**Open Physics Lab**](https://aarora79.github.io/high-school-ai/examples/projectile-motion-explainer.html) | [`examples/projectile-motion-explainer.html`](examples/projectile-motion-explainer.html) | Interactive AP Physics Projectile Motion simulator built with Recipe 1 (speed, angle, and gravity sliders, live velocity vectors, air-drag toggle, Top 3 Exam Traps, and quiz). |
+| **Sample Physics Explainer** | [**Open Physics Lab**](https://aarora79.github.io/high-school-ai/examples/projectile-motion-explainer.html) | [`examples/projectile-motion-explainer.html`](examples/projectile-motion-explainer.html) | Interactive AP Physics Projectile Motion simulator (speed, angle, and gravity sliders, live velocity vectors, air-drag toggle, Top 3 Exam Traps, and quiz). |
+| **Sample Biology Explainer** | [**Open Biology Lab**](https://aarora79.github.io/high-school-ai/examples/enzyme-reaction-explainer.html) | [`examples/enzyme-reaction-explainer.html`](examples/enzyme-reaction-explainer.html) | Interactive Biology Enzyme & Denaturation lab (temperature, pH, and substrate sliders, activation-energy hurdle graph, unfolding active site, and quiz). |
+| **Sample Economics Explainer** | [**Open Economics Lab**](https://aarora79.github.io/high-school-ai/examples/supply-demand-explainer.html) | [`examples/supply-demand-explainer.html`](examples/supply-demand-explainer.html) | Interactive Economics Supply, Demand & Price Ceilings simulator (curve shifts, binding vs. non-binding caps, shortages, deadweight loss, and quiz). |
 
 ## Event Flyer Options (`flyers/`)
 
@@ -35,7 +37,7 @@ Every web asset in this repository is self-contained HTML, CSS, SVG, and vanilla
 - **[`ai-learning-path`](https://github.com/aarora79/ai-learning-path):** Six-week hands-on curriculum covering Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), local models, and agents.
 - **[`meru`](https://github.com/aarora79/meru):** Private personal AI assistant running open-weight models locally on Mac, Linux, and Windows via Ollama.
 - **[`my-ai-assets`](https://github.com/aarora79/my-ai-assets):** Reusable prompt skills for technical explainers, print-ready A4 posters, and clean writing.
-- **[`k8s-book`](https://aarora79.github.io/k8s-book/) & [`orbital-data-centers`](https://aarora79.github.io/orbital-data-centers/):** Examples of learning advanced engineering and physics domains by building interactive models from first principles.
+- **[`aarora79.github.io`](https://aarora79.github.io/):** Full gallery of technical explainers, architecture infographics, and online books (such as [`k8s-book`](https://aarora79.github.io/k8s-book/)).
 
 ## Local Preview & Re-Printing PDFs
 

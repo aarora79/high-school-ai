@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sample interactive high school biology explainer generated with Recipe 1: Enzymes, activation energy, temperature and pH denaturation curves, worked catalase example, exam traps, and quiz.">
+<title>Enzymes &amp; Reaction Rates: Interactive Biology Explainer (Built with Recipe 1)</title>
+<link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+<link rel="icon" type="image/png" href="../img/logo.png">
+<style>
+  :root {
+    --teal: #0E7C7B;
+    --teal-dark: #0A5453;
+    --teal-soft: #E3F1F0;
+    --gold: #E9A82C;
+    --gold-dark: #92400E;
+    --gold-soft: #FBF1DC;
+    --coral: #E4552F;
+    --coral-soft: #FBE2D8;
+    --cream: #FFFDF7;
+    --paper: #FFFFFF;
+    --tile: #E2DDD2;
+    --ink: #14181C;
+    --ink-2: #334155;
+    --ink-3: #64748B;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .banner {
+    background: var(--teal-dark);
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 13.5px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .banner-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .banner a { color: var(--gold); font-weight: 700; text-decoration: none; }
+  .banner a:hover { text-decoration: underline; }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 34px 20px 56px; }
+
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.7rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+  .standfirst {
+    font-size: 18px;
+    color: var(--ink-2);
+    max-width: 68ch;
+    margin-bottom: 24px;
+  }
+
+  .scale-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .metric {
+    background: var(--paper);
+    border: 1px solid var(--tile);
+    border-top: 4px solid var(--teal);
+    border-radius: 11px;
+    padding: 13px 15px;
+  }
+  .metric.gold { border-top-color: var(--gold); }
+  .metric .num {
+    display: block;
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .metric .lbl { font-size: 12.5px; color: var(--ink-3); }
+
+  section { margin-bottom: 36px; }
+  h2 { font-size: 23px; letter-spacing: -0.015em; margin-bottom: 10px; color: var(--ink); }
+  p { margin-bottom: 12px; color: var(--ink-2); font-size: 16px; }
+
+  .sim-box {
+    background: var(--paper);
+    border: 1px solid var(--tile);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(20, 24, 28, 0.05);
+  }
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+    background: var(--cream);
+    padding: 14px;
+    border-radius: 11px;
+    border: 1px solid var(--tile);
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .ctrl span.val { font-family: var(--mono); color: var(--teal-dark); }
+  .ctrl input[type="range"] { width: 100%; cursor: pointer; }
+
+  .sim-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-secondary { background: var(--gold-soft); color: var(--gold-dark); border-color: #E7CC92; }
+  .btn-secondary.active { background: var(--gold); color: var(--ink); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  canvas#enzymeCanvas {
+    width: 100%;
+    height: auto;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .readouts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .readout {
+    background: var(--teal-soft);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .readout.warn-card { background: var(--coral-soft); }
+  .readout span.k {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+  }
+  .readout span.v {
+    font-family: var(--mono);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .worked-card {
+    background: var(--paper);
+    border: 1px solid var(--tile);
+    border-left: 5px solid var(--teal);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .step-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14.5px;
+  }
+  .step-table th, .step-table td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--tile);
+    vertical-align: top;
+  }
+  .step-table th {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .mono { font-family: var(--mono); font-size: 13.5px; color: var(--ink); }
+
+  .traps-box {
+    background: var(--coral-soft);
+    border: 1px solid #F4BDA9;
+    border-left: 6px solid var(--coral);
+    border-radius: 13px;
+    padding: 20px 22px;
+  }
+  .traps-box h2 { color: #8A260E; }
+  .trap-list { display: grid; gap: 12px; margin-top: 10px; }
+  .trap-item {
+    background: #fff;
+    border: 1px solid #F6CBB9;
+    border-radius: 9px;
+    padding: 12px 15px;
+  }
+  .trap-item strong { color: #8A260E; display: block; margin-bottom: 3px; }
+  .trap-item p { margin: 0; font-size: 14.5px; }
+
+  .quiz-grid { display: grid; gap: 14px; }
+  .quiz-card {
+    background: var(--paper);
+    border: 1px solid var(--tile);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .quiz-q { font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .quiz-opts { display: grid; gap: 7px; }
+  .quiz-opt {
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1.5px solid #CBD5E1;
+    background: var(--cream);
+    cursor: pointer;
+  }
+  .quiz-opt:hover { border-color: var(--teal); }
+  .quiz-opt.correct { background: #DCFCE7; border-color: #16A34A; font-weight: 700; }
+  .quiz-opt.wrong { background: #FEE2E2; border-color: #DC2626; }
+  .quiz-feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--teal-soft);
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  @media (max-width: 780px) {
+    .scale-strip, .controls-grid, .readouts { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .scale-strip, .controls-grid, .readouts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div class="banner-inner">
+    <span>Sample Student Artifact &middot; Biology Domain &middot; Built with <strong>Recipe 1 (Feynman Interactive Explainer)</strong></span>
+    <a href="../index.html">&larr; Back to Workshop Hub &amp; Recipes</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <span class="kicker">9th &amp; 10th Grade &middot; Biology / AP Biology</span>
+  <h1>Enzymes, Activation Energy &amp; Denaturation</h1>
+  <p class="standfirst">
+    An <strong>enzyme</strong> (a folded protein speeding cell reactions) lets your body digest food and copy DNA millions of times faster at safe body temperature without getting used up itself. Push temperature or acidity too far, however, and that folded protein unravels and stops working.
+  </p>
+
+  <div class="scale-strip">
+    <div class="metric">
+      <span class="num">37.0 &deg;C</span>
+      <span class="lbl">Peak temperature for most human enzymes</span>
+    </div>
+    <div class="metric gold">
+      <span class="num">40,000,000/s</span>
+      <span class="lbl">Peroxide molecules split per catalase enzyme</span>
+    </div>
+    <div class="metric">
+      <span class="num">pH 2.0 vs 7.4</span>
+      <span class="lbl">Stomach pepsin optimum vs blood pH</span>
+    </div>
+    <div class="metric gold">
+      <span class="num">&gt; 42 &deg;C</span>
+      <span class="lbl">Zone where human proteins start unfolding</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>1. How a Folded Pocket Lowers the Energy Hurdle</h2>
+    <p>
+      Every chemical reaction faces an initial hill called <strong>activation energy</strong> (minimum energy needed to start reacting). Without help, molecules inside a cell at <code>37 &deg;C</code> collide too gently to climb that hill fast enough to keep you alive.
+    </p>
+    <p>
+      Each enzyme folds into a 3D pocket called an <strong>active site</strong> (grooved pocket matching one target molecule) that grips its <strong>substrate</strong> (the specific reactant molecule an enzyme binds). Bending the substrate's chemical bonds cuts the activation energy hill in half. Extreme heat or wrong pH triggers <strong>denaturation</strong> (unfolding that ruins the pocket shape), so the substrate no longer fits.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Interactive Enzyme Kinetics &amp; Folding Lab</h2>
+    <p>
+      Drag <strong>Temperature</strong>, <strong>pH</strong>, and <strong>Substrate Concentration</strong>. Watch the left panel trace the reaction rate curve and active-site shape while the right panel compares the activation energy hurdle with and without the enzyme.
+    </p>
+
+    <div class="sim-box">
+      <div class="controls-grid">
+        <div class="ctrl">
+          <label for="tempRange">Temperature <span class="val" id="tempVal">37 &deg;C</span></label>
+          <input id="tempRange" type="range" min="5" max="60" step="1" value="37">
+        </div>
+        <div class="ctrl">
+          <label for="phRange">Solution pH <span class="val" id="phVal">7.4</span></label>
+          <input id="phRange" type="range" min="2" max="12" step="0.2" value="7.4">
+        </div>
+        <div class="ctrl">
+          <label for="subRange">Substrate Level <span class="val" id="subVal">80%</span></label>
+          <input id="subRange" type="range" min="5" max="100" step="5" value="80">
+        </div>
+      </div>
+
+      <div class="sim-toolbar">
+        <div class="btn-row">
+          <button type="button" id="presetBloodBtn" class="btn btn-primary">Human Blood Catalase (37&deg;C, pH 7.4)</button>
+          <button type="button" id="presetStomachBtn" class="btn btn-secondary">Stomach Pepsin (37&deg;C, pH 2.0)</button>
+          <button type="button" id="presetFeverBtn" class="btn btn-secondary">Boiled Sample (55&deg;C)</button>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:#0E7C7B"></i>Temp Rate Curve</span>
+          <span><i class="dot" style="background:#E4552F"></i>Uncatalyzed Hill</span>
+          <span><i class="dot" style="background:#E9A82C"></i>With Enzyme</span>
+        </div>
+      </div>
+
+      <canvas id="enzymeCanvas" width="900" height="340"></canvas>
+
+      <div class="readouts">
+        <div class="readout">
+          <span class="k">Reaction Speed</span>
+          <span class="v" id="outRate">89% of V_max</span>
+        </div>
+        <div class="readout">
+          <span class="k">Active-Site Shape</span>
+          <span class="v" id="outState">Intact (Locked Fit)</span>
+        </div>
+        <div class="readout">
+          <span class="k">Energy Hurdle (E_a)</span>
+          <span class="v" id="outEa">29 kJ/mol (vs 75)</span>
+        </div>
+        <div class="readout warn-card">
+          <span class="k">Limiting Factor</span>
+          <span class="v" id="outLimit">Near Saturation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Worked Example With Real Lab Numbers First</h2>
+    <p>
+      Picture a potato catalase lab where <strong>catalase</strong> splits toxic hydrogen peroxide (<code>2 H2O2 &rarr; 2 H2O + O2</code> bubbles) across four test tubes containing equal enzyme and peroxide amounts:
+    </p>
+    <div class="worked-card">
+      <table class="step-table">
+        <thead>
+          <tr>
+            <th>Test Tube</th>
+            <th>Conditions</th>
+            <th>O2 Bubbles / Min</th>
+            <th>Physical Mechanism Inside the Tube</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tube A (Ice bath)</strong></td>
+            <td class="mono">5 &deg;C, pH 7.4</td>
+            <td class="mono">14 bubbles/min</td>
+            <td>Active sites stay intact, yet cold molecules move slowly and collide less often. Warming Tube A restores full speed.</td>
+          </tr>
+          <tr>
+            <td><strong>Tube B (Body temp)</strong></td>
+            <td class="mono">37 &deg;C, pH 7.4</td>
+            <td class="mono">96 bubbles/min</td>
+            <td>Fast molecular collisions meet intact active sites, producing peak oxygen output.</td>
+          </tr>
+          <tr>
+            <td><strong>Tube C (Boiled)</strong></td>
+            <td class="mono">60 &deg;C, pH 7.4</td>
+            <td class="mono">0 bubbles/min</td>
+            <td>Thermal vibration broke weak hydrogen bonds holding the pocket together (denaturation). Cooling Tube C back down does not refold it.</td>
+          </tr>
+          <tr>
+            <td><strong>Tube D (Vinegar)</strong></td>
+            <td class="mono">37 &deg;C, pH 3.0</td>
+            <td class="mono">6 bubbles/min</td>
+            <td>Extra <code>H+</code> ions disrupted ionic charges inside catalase's active site (even though stomach pepsin thrives at pH 2!).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. General Principles &amp; Saturation Equation</h2>
+    <div class="worked-card">
+      <table class="step-table">
+        <thead>
+          <tr>
+            <th>Principle</th>
+            <th>Relationship</th>
+            <th>Biological Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Energy Change (&Delta;G)</strong></td>
+            <td class="mono">&Delta;G_enzyme = &Delta;G_uncatalyzed</td>
+            <td>Enzymes lower the hill height (<code>E_a</code>); they never change the starting reactant energy or ending product energy.</td>
+          </tr>
+          <tr>
+            <td><strong>Substrate Saturation</strong></td>
+            <td class="mono">v = (V_max * [S]) / (K_m + [S])</td>
+            <td>Adding substrate speeds reactions until every active site is busy (<strong>saturation</strong> at <code>V_max</code>). Past that plateau, only adding more enzyme raises speed.</td>
+          </tr>
+          <tr>
+            <td><strong>Organelle pH Tuning</strong></td>
+            <td class="mono">Optimum pH matches local compartment</td>
+            <td>Pepsin peaks near <code>pH 2</code> in stomach acid; trypsin peaks near <code>pH 8</code> in the small intestine.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="traps-box">
+    <h2>5. Where It Breaks &amp; Top 3 Exam Traps</h2>
+    <div class="trap-list">
+      <div class="trap-item">
+        <strong>Trap 1: Writing "cold temperatures denature the enzyme"</strong>
+        <p>Freezing or chilling at <code>4 &deg;C</code> slows collisions without unfolding the protein! Only excess heat or extreme pH breaks the 3D pocket. That is why frozen biological samples work fine once thawed to <code>37 &deg;C</code>.</p>
+      </div>
+      <div class="trap-item">
+        <strong>Trap 2: Claiming enzymes "give energy to the reaction" or change &Delta;G</strong>
+        <p>Enzymes are reusable catalysts, never fuel. Both the start ledge and finish ledge on the energy graph stay at identical heights; only the peak hurdle <code>E_a</code> drops.</p>
+      </div>
+      <div class="trap-item">
+        <strong>Trap 3: Assuming every enzyme works best at neutral pH 7</strong>
+        <p>Check where the enzyme lives before answering! Lysosome enzymes peak around <code>pH 4.5-5.0</code> and stomach pepsin peaks around <code>pH 2.0</code>; neutral pH 7 slows pepsin down.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Self-Check Quiz (Click an Answer to Reveal Why)</h2>
+    <div class="quiz-grid">
+      <div class="quiz-card" data-correct="2">
+        <div class="quiz-q">1. A student chills human salivary amylase to 2 &deg;C (rate drops near zero), then warms the same tube back to 37 &deg;C. What happens?</div>
+        <div class="quiz-opts">
+          <button type="button" class="quiz-opt" data-idx="0">A. Rate stays zero because freezing permanently denatured the active site.</button>
+          <button type="button" class="quiz-opt" data-idx="1">B. Rate doubles past normal V_max because the enzyme stored extra activation energy.</button>
+          <button type="button" class="quiz-opt" data-idx="2">C. Rate rebounds to normal 37 &deg;C speed because cold only slowed molecular collisions.</button>
+        </div>
+        <div class="quiz-feedback">
+          <strong>Why C is right:</strong> Low temperature reduces kinetic energy without breaking the protein's folded 3D structure. Re-warming restores collision frequency and full activity.
+        </div>
+      </div>
+
+      <div class="quiz-card" data-correct="1">
+        <div class="quiz-q">2. When a reaction reaches substrate saturation (V_max plateau) at optimal temperature and pH, which change will increase bubbles per minute?</div>
+        <div class="quiz-opts">
+          <button type="button" class="quiz-opt" data-idx="0">A. Pouring in twice as much substrate.</button>
+          <button type="button" class="quiz-opt" data-idx="1">B. Adding more enzyme molecules to provide open active sites.</button>
+          <button type="button" class="quiz-opt" data-idx="2">C. Heating the tube from 37 &deg;C to 65 &deg;C.</button>
+        </div>
+        <div class="quiz-feedback">
+          <strong>Why B is right:</strong> At saturation, every existing active site is already occupied working at top speed (like all checkout lanes full at a grocery store). Opening more lanes (adding enzyme) raises throughput.
+        </div>
+      </div>
+
+      <div class="quiz-card" data-correct="0">
+        <div class="quiz-q">3. On an energy diagram comparing the same reaction with and without an enzyme, which arrow shrinks when the enzyme is present?</div>
+        <div class="quiz-opts">
+          <button type="button" class="quiz-opt" data-idx="0">A. The climb from reactants up to the transition-state peak (activation energy, E_a).</button>
+          <button type="button" class="quiz-opt" data-idx="1">B. The net vertical drop between reactants and final products (&Delta;G).</button>
+          <button type="button" class="quiz-opt" data-idx="2">C. The starting potential energy of the reactants.</button>
+        </div>
+        <div class="quiz-feedback">
+          <strong>Why A is right:</strong> Enzymes stabilize the transition state, shrinking the activation energy hurdle <code>E_a</code> while leaving starting reactant energy, product energy, and overall <code>&Delta;G</code> untouched.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Glossary</h2>
+    <div class="worked-card">
+      <table class="step-table">
+        <thead>
+          <tr>
+            <th>Term</th>
+            <th>Plain-English Definition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Activation energy</strong></td><td>Minimum energy needed to start reacting.</td></tr>
+          <tr><td><strong>Active site</strong></td><td>Grooved pocket matching one target molecule.</td></tr>
+          <tr><td><strong>Denaturation</strong></td><td>Unfolding that ruins the pocket shape.</td></tr>
+          <tr><td><strong>Enzyme</strong></td><td>A folded protein speeding cell reactions.</td></tr>
+          <tr><td><strong>Substrate</strong></td><td>The specific reactant molecule an enzyme binds.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var canvas = document.getElementById("enzymeCanvas");
+  var ctx = canvas.getContext("2d");
+  var tempEl = document.getElementById("tempRange");
+  var phEl = document.getElementById("phRange");
+  var subEl = document.getElementById("subRange");
+  var optPh = 7.4;
+
+  function tempFactor(t) {
+    if (t <= 37) {
+      return Math.exp(-Math.pow((t - 37) / 19, 2));
+    }
+    return Math.exp(-Math.pow((t - 37) / 6.2, 2));
+  }
+
+  function phFactor(ph, target) {
+    return Math.exp(-Math.pow((ph - target) / 1.65, 2));
+  }
+
+  function subFactor(s) {
+    var km = 22;
+    return (s * (100 + km) / 100) / (km + s);
+  }
+
+  function render() {
+    var temp = parseFloat(tempEl.value);
+    var ph = parseFloat(phEl.value);
+    var sub = parseFloat(subEl.value);
+
+    document.getElementById("tempVal").textContent = temp + " \u00B0C";
+    document.getElementById("phVal").textContent = ph.toFixed(1);
+    document.getElementById("subVal").textContent = sub + "%";
+
+    var fT = tempFactor(temp);
+    var fP = phFactor(ph, optPh);
+    var fS = Math.min(1, subFactor(sub));
+    var foldIntegrity = Math.min(temp > 39 ? fT : 1, fP);
+    var totalRate = Math.round(100 * fT * fP * fS);
+
+    document.getElementById("outRate").textContent = totalRate + "% of V_max";
+    if (foldIntegrity < 0.25) {
+      document.getElementById("outState").textContent = "Denatured (Unfolded)";
+    } else if (foldIntegrity < 0.72) {
+      document.getElementById("outState").textContent = "Warped Pocket";
+    } else {
+      document.getElementById("outState").textContent = "Intact (Locked Fit)";
+    }
+
+    var effectiveEa = Math.round(75 - 46 * foldIntegrity);
+    document.getElementById("outEa").textContent = effectiveEa + " kJ/mol (vs 75)";
+
+    var limitText = "Optimal Conditions";
+    if (temp > 41 && fT < 0.7) limitText = "Heat Denaturation";
+    else if (fP < 0.7) limitText = "pH Charge Mismatch";
+    else if (temp < 25) limitText = "Slow Cold Collisions";
+    else if (sub < 35) limitText = "Low Substrate Supply";
+    else limitText = "Near Saturation (V_max)";
+    document.getElementById("outLimit").textContent = limitText;
+
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    /* LEFT PANEL: Temperature Rate Curve (x: 48..450) */
+    var L0 = 52, L1 = 445, T0 = 36, B0 = 290;
+    var pW = L1 - L0, pH = B0 - T0;
+
+    ctx.fillStyle = "#14181C";
+    ctx.font = "bold 13px system-ui, sans-serif";
+    ctx.fillText("A. Reaction Speed vs. Temperature (at current pH & substrate)", L0, 22);
+
+    ctx.strokeStyle = "#E2E8F0";
+    ctx.lineWidth = 1;
+    ctx.fillStyle = "#64748B";
+    ctx.font = "11.5px system-ui, sans-serif";
+    for (var tc = 10; tc <= 60; tc += 10) {
+      var gx = L0 + ((tc - 5) / 55) * pW;
+      ctx.beginPath(); ctx.moveTo(gx, T0); ctx.lineTo(gx, B0); ctx.stroke();
+      ctx.fillText(tc + "\u00B0C", gx - 12, B0 + 18);
+    }
+    for (var ry = 0; ry <= 100; ry += 25) {
+      var gy = B0 - (ry / 100) * pH;
+      ctx.beginPath(); ctx.moveTo(L0, gy); ctx.lineTo(L1, gy); ctx.stroke();
+      ctx.fillText(ry + "%", 14, gy + 4);
+    }
+
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(L0, T0); ctx.lineTo(L0, B0); ctx.lineTo(L1, B0); ctx.stroke();
+
+    /* Denaturation shaded zone (> 42 C) */
+    var denatX = L0 + ((42 - 5) / 55) * pW;
+    ctx.fillStyle = "rgba(228, 85, 47, 0.10)";
+    ctx.fillRect(denatX, T0, L1 - denatX, pH);
+    ctx.fillStyle = "#9A3412";
+    ctx.font = "bold 11px system-ui, sans-serif";
+    ctx.fillText("Denaturation (>42\u00B0C)", denatX + 6, T0 + 16);
+
+    /* Curve */
+    ctx.strokeStyle = "#0E7C7B";
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    for (var tSample = 5; tSample <= 60; tSample += 0.5) {
+      var cx = L0 + ((tSample - 5) / 55) * pW;
+      var rateAtT = 100 * tempFactor(tSample) * fP * fS;
+      var cy = B0 - (rateAtT / 100) * pH;
+      if (tSample === 5) ctx.moveTo(cx, cy);
+      else ctx.lineTo(cx, cy);
+    }
+    ctx.stroke();
+
+    /* Current operating dot */
+    var curX = L0 + ((temp - 5) / 55) * pW;
+    var curY = B0 - (totalRate / 100) * pH;
+    ctx.fillStyle = "#E9A82C";
+    ctx.strokeStyle = "#14181C";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(curX, curY, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    /* RIGHT PANEL: Activation Energy Hill + Pocket Mini-Sketch (x: 495..872) */
+    var R0 = 500, R1 = 872;
+    var rW = R1 - R0;
+    ctx.fillStyle = "#14181C";
+    ctx.font = "bold 13px system-ui, sans-serif";
+    ctx.fillText("B. Activation Energy Hill & Active-Site Fit", R0, 22);
+
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(R0, T0); ctx.lineTo(R0, B0); ctx.lineTo(R1, B0); ctx.stroke();
+
+    var yReact = B0 - 95;
+    var yProd = B0 - 38;
+    var yPeakNoEnz = T0 + 18;
+    var yPeakEnz = yReact - (yReact - yPeakNoEnz) * (1 - 0.62 * foldIntegrity);
+
+    function drawHill(peakY, color, dashed) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      ctx.setLineDash(dashed ? [6, 5] : []);
+      ctx.beginPath();
+      ctx.moveTo(R0 + 12, yReact);
+      ctx.lineTo(R0 + 75, yReact);
+      ctx.bezierCurveTo(R0 + 135, yReact, R0 + 145, peakY, R0 + 186, peakY);
+      ctx.bezierCurveTo(R0 + 228, peakY, R0 + 245, yProd, R0 + 298, yProd);
+      ctx.lineTo(R1 - 12, yProd);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    drawHill(yPeakNoEnz, "#E4552F", true);
+    drawHill(yPeakEnz, "#E9A82C", false);
+
+    ctx.fillStyle = "#334155";
+    ctx.font = "bold 11.5px system-ui, sans-serif";
+    ctx.fillText("Reactants", R0 + 14, yReact - 8);
+    ctx.fillText("Products", R1 - 68, yProd - 8);
+    ctx.fillStyle = "#C2410C";
+    ctx.fillText("Without enzyme (75 kJ)", R0 + 115, yPeakNoEnz - 6);
+    ctx.fillStyle = "#92400E";
+    ctx.fillText("With enzyme (" + effectiveEa + " kJ)", R0 + 126, Math.min(yReact - 12, yPeakEnz + 18));
+
+    /* Mini Enzyme Pocket Icon in top-right corner */
+    var ex = R1 - 58, ey = T0 + 48;
+    ctx.save();
+    ctx.translate(ex, ey);
+    ctx.fillStyle = foldIntegrity > 0.55 ? "#0E7C7B" : "#E4552F";
+    ctx.strokeStyle = "#14181C";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (foldIntegrity > 0.55) {
+      /* Neat Pac-Man-style fitted notch */
+      ctx.arc(0, 0, 26, 0.45, Math.PI * 2 - 0.45);
+      ctx.lineTo(6, 0);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      /* Substrate triangle locked in */
+      ctx.fillStyle = "#E9A82C";
+      ctx.beginPath();
+      ctx.moveTo(8, 0); ctx.lineTo(28, -10); ctx.lineTo(28, 10); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    } else {
+      /* Unraveled wavy denatured chain */
+      ctx.fillStyle = "rgba(228, 85, 47, 0.18)";
+      ctx.beginPath();
+      ctx.moveTo(-26, -8);
+      ctx.bezierCurveTo(-12, -28, 6, 18, 22, -12);
+      ctx.bezierCurveTo(30, 6, -8, 28, -24, 12);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  [tempEl, phEl, subEl].forEach(function (el) {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  document.getElementById("presetBloodBtn").addEventListener("click", function () {
+    optPh = 7.4; tempEl.value = 37; phEl.value = 7.4; subEl.value = 80;
+    document.getElementById("presetBloodBtn").className = "btn btn-primary";
+    document.getElementById("presetStomachBtn").className = "btn btn-secondary";
+    document.getElementById("presetFeverBtn").className = "btn btn-secondary";
+    render();
+  });
+  document.getElementById("presetStomachBtn").addEventListener("click", function () {
+    optPh = 2.0; tempEl.value = 37; phEl.value = 2.0; subEl.value = 80;
+    document.getElementById("presetBloodBtn").className = "btn btn-secondary";
+    document.getElementById("presetStomachBtn").className = "btn btn-primary";
+    document.getElementById("presetFeverBtn").className = "btn btn-secondary";
+    render();
+  });
+  document.getElementById("presetFeverBtn").addEventListener("click", function () {
+    optPh = 7.4; tempEl.value = 55; phEl.value = 7.4; subEl.value = 80;
+    document.getElementById("presetBloodBtn").className = "btn btn-secondary";
+    document.getElementById("presetStomachBtn").className = "btn btn-secondary";
+    document.getElementById("presetFeverBtn").className = "btn btn-primary";
+    render();
+  });
+
+  document.querySelectorAll(".quiz-card").forEach(function (card) {
+    var correctIdx = parseInt(card.getAttribute("data-correct"), 10);
+    var feedback = card.querySelector(".quiz-feedback");
+    card.querySelectorAll(".quiz-opt").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = parseInt(btn.getAttribute("data-idx"), 10);
+        card.querySelectorAll(".quiz-opt").forEach(function (b) { b.classList.remove("correct", "wrong"); });
+        if (idx === correctIdx) btn.classList.add("correct");
+        else {
+          btn.classList.add("wrong");
+          card.querySelectorAll(".quiz-opt")[correctIdx].classList.add("correct");
+        }
+        feedback.style.display = "block";
+      });
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

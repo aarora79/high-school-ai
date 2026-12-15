@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sample interactive high school economics explainer generated with Recipe 1: Supply, demand, market equilibrium, binding vs non-binding price ceilings, shortages, deadweight loss, exam traps, and quiz.">
+<title>Supply, Demand &amp; Price Ceilings: Interactive Economics Explainer (Built with Recipe 1)</title>
+<link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+<link rel="icon" type="image/png" href="../img/logo.png">
+<style>
+  :root {
+    --teal: #0E7C7B;
+    --teal-dark: #0A5453;
+    --teal-soft: #E3F1F0;
+    --gold: #E9A82C;
+    --gold-dark: #92400E;
+    --gold-soft: #FBF1DC;
+    --coral: #E4552F;
+    --coral-soft: #FBE2D8;
+    --cream: #FFFDF7;
+    --paper: #FFFFFF;
+    --tile: #E2DDD2;
+    --ink: #14181C;
+    --ink-2: #334155;
+    --ink-3: #64748B;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .banner {
+    background: var(--teal-dark);
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 13.5px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .banner-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .banner a { color: var(--gold); font-weight: 700; text-decoration: none; }
+  .banner a:hover { text-decoration: underline; }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 34px 20px 56px; }
+
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--gold-soft);
+    color: var(--gold-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.7rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+  .standfirst {
+    font-size: 18px;
+    color: var(--ink-2);
+    max-width: 68ch;
+    margin-bottom: 24px;
+  }
+
+  .scale-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .metric {
+    background: var(--paper);
+    border: 1px solid var(--tile);
+    border-top: 4px solid var(--teal);
+    border-radius: 11px;
+    padding: 13px 15px;
+  }
+  .metric.gold { border-top-color: var(--gold); }
+  .metric .num {
+    display: block;
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .metric .lbl { font-size: 12.5px; color: var(--ink-3); }
+
+  section { margin-bottom: 36px; }
+  h2 { font-size: 23px; letter-spacing: -0.015em; margin-bottom: 10px; color: var(--ink); }
+  p { margin-bottom: 12px; color: var(--ink-2); font-size: 16px; }
+
+  .sim-box {
+    background: var(--paper);
+    border: 1px solid var(--tile);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(20, 24, 28, 0.05);
+  }
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+    background: var(--cream);
+    padding: 14px;
+    border-radius: 11px;
+    border: 1px solid var(--tile);
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .ctrl span.val { font-family: var(--mono); color: var(--teal-dark); }
+  .ctrl input[type="range"] { width: 100%; cursor: pointer; }
+
+  .sim-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-secondary { background: var(--gold-soft); color: var(--gold-dark); border-color: #E7CC92; }
+  .btn-secondary.active { background: var(--gold); color: var(--ink); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  canvas#marketCanvas {
+    width: 100%;
+    height: auto;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .readouts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .readout {
+    background: var(--teal-soft);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .readout.warn-card { background: var(--coral-soft); }
+  .readout span.k {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+  }
+  .readout span.v {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .worked-card {
+    background: var(--paper);
+    border: 1px solid var(--tile);
+    border-left: 5px solid var(--teal);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .step-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14.5px;
+  }
+  .step-table th, .step-table td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--tile);
+    vertical-align: top;
+  }
+  .step-table th {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .mono { font-family: var(--mono); font-size: 13.5px; color: var(--ink); }
+
+  .traps-box {
+    background: var(--coral-soft);
+    border: 1px solid #F4BDA9;
+    border-left: 6px solid var(--coral);
+    border-radius: 13px;
+    padding: 20px 22px;
+  }
+  .traps-box h2 { color: #8A260E; }
+  .trap-list { display: grid; gap: 12px; margin-top: 10px; }
+  .trap-item {
+    background: #fff;
+    border: 1px solid #F6CBB9;
+    border-radius: 9px;
+    padding: 12px 15px;
+  }
+  .trap-item strong { color: #8A260E; display: block; margin-bottom: 3px; }
+  .trap-item p { margin: 0; font-size: 14.5px; }
+
+  .quiz-grid { display: grid; gap: 14px; }
+  .quiz-card {
+    background: var(--paper);
+    border: 1px solid var(--tile);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .quiz-q { font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .quiz-opts { display: grid; gap: 7px; }
+  .quiz-opt {
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1.5px solid #CBD5E1;
+    background: var(--cream);
+    cursor: pointer;
+  }
+  .quiz-opt:hover { border-color: var(--teal); }
+  .quiz-opt.correct { background: #DCFCE7; border-color: #16A34A; font-weight: 700; }
+  .quiz-opt.wrong { background: #FEE2E2; border-color: #DC2626; }
+  .quiz-feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--teal-soft);
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  @media (max-width: 780px) {
+    .scale-strip, .controls-grid, .readouts { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .scale-strip, .controls-grid, .readouts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div class="banner-inner">
+    <span>Sample Student Artifact &middot; Economics &amp; Social Studies Domain &middot; Built with <strong>Recipe 1</strong></span>
+    <a href="../index.html">&larr; Back to Workshop Hub &amp; Recipes</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <span class="kicker">11th &amp; 12th Grade &middot; Economics / AP Microeconomics</span>
+  <h1>Supply, Demand &amp; Price Ceilings</h1>
+  <p class="standfirst">
+    Market prices coordinate millions of strangers without a central planner, nudging buyers to conserve scarce goods while rewarding sellers who produce more. Capping prices below the market-clearing level looks buyer-friendly on paper, yet it shrinks the quantity offered and creates persistent shortages.
+  </p>
+
+  <div class="scale-strip">
+    <div class="metric">
+      <span class="num">Q_d = Q_s</span>
+      <span class="lbl">Zero-leftover market equilibrium rule</span>
+    </div>
+    <div class="metric gold">
+      <span class="num">P_cap &lt; P_eq</span>
+      <span class="lbl">When a price ceiling binds and bites</span>
+    </div>
+    <div class="metric">
+      <span class="num">Q_d - Q_s</span>
+      <span class="lbl">Unfilled buyer shortage under a cap</span>
+    </div>
+    <div class="metric gold">
+      <span class="num">0 effect</span>
+      <span class="lbl">Impact of a ceiling placed above P_eq</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>1. How Two Opposite Incentives Meet at One Price</h2>
+    <p>
+      A <strong>demand curve</strong> (buyers willing at each price) slopes downward because lower prices attract more shoppers. A <strong>supply curve</strong> (sellers offering at each price) slopes upward because higher prices cover pricier overtime shifts and materials.
+    </p>
+    <p>
+      Left alone, the two lines cross at the <strong>equilibrium price</strong> (price where buyers match sellers). When a government sets a <strong>price ceiling</strong> (legal cap on maximum price) below equilibrium, eager buyers flood in while sellers pull back, opening a <strong>shortage</strong> (buyers exceed available goods) and creating <strong>deadweight loss</strong> (trades lost from market distortion).
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Interactive Market &amp; Price Ceiling Simulator</h2>
+    <p>
+      Drag the <strong>Legal Price Ceiling</strong> below and above equilibrium, or shift <strong>Buyer Demand</strong> and <strong>Seller Supply</strong>. Watch the coral deadweight-loss triangle and shortage gap appear whenever the cap sits below equilibrium.
+    </p>
+
+    <div class="sim-box">
+      <div class="controls-grid">
+        <div class="ctrl">
+          <label for="capRange">Price Ceiling Cap <span class="val" id="capVal">$30</span></label>
+          <input id="capRange" type="range" min="15" max="85" step="5" value="30">
+        </div>
+        <div class="ctrl">
+          <label for="demRange">Demand Shift <span class="val" id="demVal">+0</span></label>
+          <input id="demRange" type="range" min="-20" max="25" step="5" value="0">
+        </div>
+        <div class="ctrl">
+          <label for="supRange">Supply Shift <span class="val" id="supVal">+0</span></label>
+          <input id="supRange" type="range" min="-20" max="20" step="5" value="0">
+        </div>
+      </div>
+
+      <div class="sim-toolbar">
+        <div class="btn-row">
+          <button type="button" id="capToggleBtn" class="btn btn-primary">Price Ceiling Law: ON</button>
+          <button type="button" id="presetNonBindBtn" class="btn btn-secondary">Test Non-Binding Cap ($70)</button>
+          <button type="button" id="presetResetBtn" class="btn btn-secondary">Reset Concert Case ($30 Cap)</button>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:rgba(14,124,123,0.28)"></i>Consumer Surplus</span>
+          <span><i class="dot" style="background:rgba(233,168,44,0.34)"></i>Producer Surplus</span>
+          <span><i class="dot" style="background:rgba(228,85,47,0.45)"></i>Deadweight Loss</span>
+        </div>
+      </div>
+
+      <canvas id="marketCanvas" width="900" height="360"></canvas>
+
+      <div class="readouts">
+        <div class="readout">
+          <span class="k">Free Equilibrium</span>
+          <span class="v" id="outEq">$50 &middot; 500 units</span>
+        </div>
+        <div class="readout">
+          <span class="k">Ceiling Status</span>
+          <span class="v" id="outStatus">Binding (Active Cap)</span>
+        </div>
+        <div class="readout warn-card">
+          <span class="k">Market Shortage</span>
+          <span class="v" id="outShortage">400 units short</span>
+        </div>
+        <div class="readout warn-card">
+          <span class="k">Deadweight Loss</span>
+          <span class="v" id="outDwl">$4,000 lost</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Worked Example With Real Concert Numbers First</h2>
+    <p>
+      Trace a local arena concert where buyer demand follows <code>Q_d = 1000 - 10*P</code> and ticket supply follows <code>Q_s = 10*P</code> (prices in dollars, quantities in tickets):
+    </p>
+    <div class="worked-card">
+      <table class="step-table">
+        <thead>
+          <tr>
+            <th>Step</th>
+            <th>Arithmetic</th>
+            <th>What Happens in the Real World</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Find equilibrium</strong></td>
+            <td class="mono">1000 - 10*P = 10*P<br>20*P = 1000 &rarr; P = $50, Q = 500</td>
+            <td>At $50 per ticket, 500 fans want seats and promoters open 500 seats. Zero empty seats, zero turned-away buyers.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Impose a $30 cap</strong></td>
+            <td class="mono">Q_d = 1000 - 10*(30) = 700<br>Q_s = 10*(30) = 300</td>
+            <td>Cheaper $30 tickets tempt 200 extra fans into line (700 total), while promoters cut higher-cost balcony sections down to 300 seats.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Compute shortage</strong></td>
+            <td class="mono">Shortage = 700 - 300 = 400 tickets</td>
+            <td>Only 300 tickets actually sell! 400 fans willing to pay $30 walk away empty-handed or pay illegal scalpers.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Deadweight loss</strong></td>
+            <td class="mono">DWL = 0.5 * ($70 - $30) * (500 - 300)<br>= 0.5 * $40 * 200 = $4,000</td>
+            <td>200 mutually beneficial seats (between Q = 300 and Q = 500) vanish altogether, costing fans and venues $4,000 in combined surplus.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. General Equations &amp; Surplus Rules</h2>
+    <div class="worked-card">
+      <table class="step-table">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Rule or Formula</th>
+            <th>Exam Check</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Binding Price Ceiling</strong></td>
+            <td class="mono">P_ceiling &lt; P_equilibrium</td>
+            <td>Quantity traded equals <code>min(Q_d, Q_s) = Q_s</code> because nobody can force sellers to supply unprofitable units.</td>
+          </tr>
+          <tr>
+            <td><strong>Non-Binding Ceiling</strong></td>
+            <td class="mono">P_ceiling &ge; P_equilibrium</td>
+            <td>Capping concert tickets at $70 when the market already clears at $50 changes nothing: price stays $50.</td>
+          </tr>
+          <tr>
+            <td><strong>Triangle Surplus Area</strong></td>
+            <td class="mono">Area = 0.5 * base * height</td>
+            <td>On linear supply and demand graphs, consumer surplus, producer surplus, and deadweight loss are simple triangles or trapezoids.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="traps-box">
+    <h2>5. Where It Breaks &amp; Top 3 Exam Traps</h2>
+    <div class="trap-list">
+      <div class="trap-item">
+        <strong>Trap 1: Confusing a "change in price" with a "shift of the demand curve"</strong>
+        <p>Dropping the legal price from $50 to $30 slides <em>along</em> the fixed demand curve (quantity demanded rises from 500 to 700). The demand curve itself only shifts when an outside factor changes (income, population, tastes, or substitute prices).</p>
+      </div>
+      <div class="trap-item">
+        <strong>Trap 2: Forgetting that a ceiling ABOVE equilibrium does nothing</strong>
+        <p>AP exams love setting <code>P_equilibrium = $50</code> and asking what happens under a <code>$70 price ceiling</code>. Answer: zero shortage! A ceiling is a maximum lid; you only hit your head if the lid sits <em>below</em> equilibrium (click <em>Test Non-Binding Cap</em> above).</p>
+      </div>
+      <div class="trap-item">
+        <strong>Trap 3: Saying "a binding price ceiling helps all consumers"</strong>
+        <p>The 300 lucky buyers who get the $30 good win cheaper prices, while the 200 buyers pushed out when supply shrank from 500 to 300 end up with nothing (plus everyone wastes hours waiting in lines).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Self-Check Quiz (Click an Answer to Reveal Why)</h2>
+    <div class="quiz-grid">
+      <div class="quiz-card" data-correct="2">
+        <div class="quiz-q">1. Apartments in a college town rent at an equilibrium price of $1,400/month. City council passes a legal price ceiling of $1,800/month. What happens to rent and units rented?</div>
+        <div class="quiz-opts">
+          <button type="button" class="quiz-opt" data-idx="0">A. Rent rises to $1,800 and a surplus of empty apartments appears.</button>
+          <button type="button" class="quiz-opt" data-idx="1">B. Rent drops below $1,400 and a housing shortage appears.</button>
+          <button type="button" class="quiz-opt" data-idx="2">C. Nothing changes; rent stays at $1,400 because an $1,800 ceiling is non-binding.</button>
+        </div>
+        <div class="quiz-feedback">
+          <strong>Why C is right:</strong> A price ceiling forbids charging <em>more</em> than $1,800. Since landlords and tenants already clear the market at $1,400 (well under the $1,800 limit), the law never bites.
+        </div>
+      </div>
+
+      <div class="quiz-card" data-correct="0">
+        <div class="quiz-q">2. When a binding $30 price ceiling causes Q_s = 300 and Q_d = 700, how many units are actually bought and sold in the legal market?</div>
+        <div class="quiz-opts">
+          <button type="button" class="quiz-opt" data-idx="0">A. 300 units (limited by quantity supplied).</button>
+          <button type="button" class="quiz-opt" data-idx="1">B. 700 units (driven by quantity demanded).</button>
+          <button type="button" class="quiz-opt" data-idx="2">C. 500 units (the average of 300 and 700).</button>
+        </div>
+        <div class="quiz-feedback">
+          <strong>Why A is right:</strong> You cannot buy units that sellers never produced! Actual market transactions always equal the shorter side of the market: <code>min(300, 700) = 300</code>.
+        </div>
+      </div>
+
+      <div class="quiz-card" data-correct="1">
+        <div class="quiz-q">3. Under a binding price ceiling, a sudden summer heatwave shifts the entire demand curve for fans to the right. What happens to the shortage?</div>
+        <div class="quiz-opts">
+          <button type="button" class="quiz-opt" data-idx="0">A. Price rises automatically to erase the shortage.</button>
+          <button type="button" class="quiz-opt" data-idx="1">B. Price stays stuck at the legal cap, and the shortage grows even larger.</button>
+          <button type="button" class="quiz-opt" data-idx="2">C. Deadweight loss shrinks to zero.</button>
+        </div>
+        <div class="quiz-feedback">
+          <strong>Why B is right:</strong> Because the legal ceiling blocks price from rising to signal factories to ship extra fans, <code>Q_s</code> stays stuck while <code>Q_d</code> jumps right. Test this by dragging <em>Demand Shift</em> right in the simulator!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Glossary</h2>
+    <div class="worked-card">
+      <table class="step-table">
+        <thead>
+          <tr>
+            <th>Term</th>
+            <th>Plain-English Definition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Deadweight loss</strong></td><td>Trades lost from market distortion.</td></tr>
+          <tr><td><strong>Demand curve</strong></td><td>Buyers willing at each price.</td></tr>
+          <tr><td><strong>Equilibrium price</strong></td><td>Price where buyers match sellers.</td></tr>
+          <tr><td><strong>Price ceiling</strong></td><td>Legal cap on maximum price.</td></tr>
+          <tr><td><strong>Shortage</strong></td><td>Buyers exceed available goods.</td></tr>
+          <tr><td><strong>Supply curve</strong></td><td>Sellers offering at each price.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var canvas = document.getElementById("marketCanvas");
+  var ctx = canvas.getContext("2d");
+  var capEl = document.getElementById("capRange");
+  var demEl = document.getElementById("demRange");
+  var supEl = document.getElementById("supRange");
+  var capBtn = document.getElementById("capToggleBtn");
+  var capOn = true;
+
+  /* Inverse Demand: P_d(Q) = (100 + dShift) - 0.1 * Q  => Q_d(P) = 10 * (100 + dShift - P)
+     Inverse Supply: P_s(Q) = (0 - sShift) + 0.1 * Q    => Q_s(P) = 10 * (P + sShift) */
+  function render() {
+    var pCap = parseFloat(capEl.value);
+    var dShift = parseFloat(demEl.value);
+    var sShift = parseFloat(supEl.value);
+
+    document.getElementById("capVal").textContent = "$" + pCap;
+    document.getElementById("demVal").textContent = (dShift >= 0 ? "+" : "") + dShift;
+    document.getElementById("supVal").textContent = (sShift >= 0 ? "+" : "") + sShift;
+
+    var dIntercept = 100 + dShift;
+    var sIntercept = Math.max(0, -sShift);
+    var pEq = (dIntercept - sShift) / 2;
+    var qEq = 10 * (pEq + sShift);
+
+    var binding = capOn && (pCap < pEq - 0.1);
+    var pActual = binding ? pCap : pEq;
+    var qSup = Math.max(0, 10 * (pActual + sShift));
+    var qDem = Math.max(0, 10 * (dIntercept - pActual));
+    var qTraded = binding ? Math.min(qSup, qDem) : qEq;
+    var shortage = binding ? Math.max(0, qDem - qSup) : 0;
+
+    var pDemandAtTraded = dIntercept - 0.1 * qTraded;
+    var pSupplyAtTraded = -sShift + 0.1 * qTraded;
+    var dwl = binding ? 0.5 * Math.max(0, pDemandAtTraded - pSupplyAtTraded) * Math.max(0, qEq - qTraded) : 0;
+
+    document.getElementById("outEq").textContent = "$" + pEq.toFixed(0) + " \u00B7 " + Math.round(qEq) + " units";
+    if (!capOn) {
+      document.getElementById("outStatus").textContent = "Law Off (Free Market)";
+    } else if (binding) {
+      document.getElementById("outStatus").textContent = "Binding ($" + pCap + " < $" + pEq.toFixed(0) + ")";
+    } else {
+      document.getElementById("outStatus").textContent = "Non-Binding ($" + pCap + " \u2265 $" + pEq.toFixed(0) + ")";
+    }
+    document.getElementById("outShortage").textContent = binding ? (Math.round(shortage) + " units short") : "0 (Market Clears)";
+    document.getElementById("outDwl").textContent = "$" + Math.round(dwl).toLocaleString() + " lost";
+
+    var W = canvas.width, H = canvas.height;
+    var padL = 68, padR = 44, padT = 26, padB = 46;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var maxQ = 1100, maxP = 125;
+
+    function toX(q) { return padL + (q / maxQ) * plotW; }
+    function toY(p) { return H - padB - (p / maxP) * plotH; }
+
+    ctx.clearRect(0, 0, W, H);
+
+    /* Grid */
+    ctx.strokeStyle = "#E2E8F0";
+    ctx.lineWidth = 1;
+    ctx.fillStyle = "#64748B";
+    ctx.font = "12px system-ui, sans-serif";
+    for (var gq = 0; gq <= 1000; gq += 200) {
+      var x = toX(gq);
+      ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
+      ctx.fillText(gq + "", x - 10, H - 24);
+    }
+    for (var gp = 0; gp <= 120; gp += 20) {
+      var y = toY(gp);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      ctx.fillText("$" + gp, 24, y + 4);
+    }
+    ctx.fillStyle = "#334155";
+    ctx.font = "bold 12.5px system-ui, sans-serif";
+    ctx.fillText("Quantity (Units)", padL + plotW / 2 - 45, H - 6);
+    ctx.fillText("Price ($)", 12, 18);
+
+    /* Shaded Surplus Polygons */
+    /* Consumer Surplus: (0, dIntercept) -> (qTraded, pDemandAtTraded) -> (qTraded, pActual) -> (0, pActual) */
+    if (qTraded > 0) {
+      ctx.fillStyle = "rgba(14, 124, 123, 0.22)";
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(dIntercept));
+      ctx.lineTo(toX(qTraded), toY(pDemandAtTraded));
+      ctx.lineTo(toX(qTraded), toY(pActual));
+      ctx.lineTo(toX(0), toY(pActual));
+      ctx.closePath();
+      ctx.fill();
+
+      /* Producer Surplus: (0, pActual) -> (qTraded, pActual) -> (qTraded, Math.max(0, pSupplyAtTraded)) -> supply axis intercept */
+      var qZeroP = Math.max(0, 10 * sShift);
+      ctx.fillStyle = "rgba(233, 168, 44, 0.28)";
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(pActual));
+      ctx.lineTo(toX(qTraded), toY(pActual));
+      ctx.lineTo(toX(qTraded), toY(Math.max(0, pSupplyAtTraded)));
+      if (-sShift >= 0) {
+        ctx.lineTo(toX(0), toY(-sShift));
+      } else {
+        ctx.lineTo(toX(qZeroP), toY(0));
+        ctx.lineTo(toX(0), toY(0));
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    /* Deadweight Loss Triangle */
+    if (binding && qEq > qTraded) {
+      ctx.fillStyle = "rgba(228, 85, 47, 0.42)";
+      ctx.beginPath();
+      ctx.moveTo(toX(qTraded), toY(pDemandAtTraded));
+      ctx.lineTo(toX(qEq), toY(pEq));
+      ctx.lineTo(toX(qTraded), toY(Math.max(0, pSupplyAtTraded)));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    /* Axes */
+    ctx.strokeStyle = "#1E293B";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB);
+    ctx.stroke();
+
+    /* Demand Line (Teal) */
+    var qDemMax = Math.min(maxQ, 10 * dIntercept);
+    ctx.strokeStyle = "#0E7C7B";
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(toX(0), toY(dIntercept));
+    ctx.lineTo(toX(qDemMax), toY(dIntercept - 0.1 * qDemMax));
+    ctx.stroke();
+    ctx.fillStyle = "#0A5453";
+    ctx.font = "bold 13px system-ui, sans-serif";
+    ctx.fillText("Demand (D)", toX(qDemMax) - 82, toY(dIntercept - 0.1 * qDemMax) - 10);
+
+    /* Supply Line (Gold-brown) */
+    var qStartSup = -sShift >= 0 ? 0 : 10 * sShift;
+    var pStartSup = Math.max(0, -sShift);
+    var qEndSup = Math.min(maxQ, 10 * (maxP + sShift));
+    var pEndSup = -sShift + 0.1 * qEndSup;
+    ctx.strokeStyle = "#B45309";
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(toX(qStartSup), toY(pStartSup));
+    ctx.lineTo(toX(qEndSup), toY(pEndSup));
+    ctx.stroke();
+    ctx.fillStyle = "#92400E";
+    ctx.fillText("Supply (S)", toX(qEndSup) - 80, toY(pEndSup) + 18);
+
+    /* Equilibrium Marker */
+    ctx.fillStyle = "#14181C";
+    ctx.beginPath(); ctx.arc(toX(qEq), toY(pEq), 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText("E ($" + pEq.toFixed(0) + ", " + Math.round(qEq) + ")", toX(qEq) + 10, toY(pEq) - 8);
+
+    /* Price Ceiling Horizontal Line */
+    if (capOn) {
+      ctx.strokeStyle = binding ? "#E4552F" : "#64748B";
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([8, 5]);
+      ctx.beginPath();
+      ctx.moveTo(padL, toY(pCap));
+      ctx.lineTo(W - padR, toY(pCap));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = binding ? "#B91C1C" : "#475569";
+      ctx.font = "bold 12.5px system-ui, sans-serif";
+      var capLabel = binding ? ("Binding Price Ceiling ($" + pCap + ")") : ("Non-Binding Ceiling ($" + pCap + " \u2014 no effect)");
+      ctx.fillText(capLabel.replace("\u2014", ":"), W - padR - 255, toY(pCap) - 7);
+
+      if (binding && shortage > 5) {
+        var yCap = toY(pCap);
+        ctx.fillStyle = "#E4552F";
+        ctx.beginPath(); ctx.arc(toX(qSup), yCap, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(toX(Math.min(maxQ, qDem)), yCap, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#8A260E";
+        ctx.fillText("Shortage: " + Math.round(shortage) + " units (Q_s=" + Math.round(qSup) + ", Q_d=" + Math.round(qDem) + ")", toX(qSup) + 8, yCap + 18);
+      }
+    }
+  }
+
+  [capEl, demEl, supEl].forEach(function (el) {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  capBtn.addEventListener("click", function () {
+    capOn = !capOn;
+    capBtn.textContent = capOn ? "Price Ceiling Law: ON" : "Price Ceiling Law: OFF";
+    capBtn.className = capOn ? "btn btn-primary" : "btn btn-secondary";
+    render();
+  });
+
+  document.getElementById("presetNonBindBtn").addEventListener("click", function () {
+    capOn = true; capEl.value = 70; demEl.value = 0; supEl.value = 0;
+    capBtn.textContent = "Price Ceiling Law: ON";
+    capBtn.className = "btn btn-primary";
+    render();
+  });
+
+  document.getElementById("presetResetBtn").addEventListener("click", function () {
+    capOn = true; capEl.value = 30; demEl.value = 0; supEl.value = 0;
+    capBtn.textContent = "Price Ceiling Law: ON";
+    capBtn.className = "btn btn-primary";
+    render();
+  });
+
+  document.querySelectorAll(".quiz-card").forEach(function (card) {
+    var correctIdx = parseInt(card.getAttribute("data-correct"), 10);
+    var feedback = card.querySelector(".quiz-feedback");
+    card.querySelectorAll(".quiz-opt").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = parseInt(btn.getAttribute("data-idx"), 10);
+        card.querySelectorAll(".quiz-opt").forEach(function (b) { b.classList.remove("correct", "wrong"); });
+        if (idx === correctIdx) btn.classList.add("correct");
+        else {
+          btn.classList.add("wrong");
+          card.querySelectorAll(".quiz-opt")[correctIdx].classList.add("correct");
+        }
+        feedback.style.display = "block";
+      });
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
