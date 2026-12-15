@@ -11,7 +11,7 @@ A 60-minute hands-on AI workshop and student toolkit for grades 9 through 12 (ag
 ## Three-Part Session Arc (60 Minutes)
 
 1. **Part 1 · Where We Are Now & How to Think About AI (Slides 1-4, ~7 min):** Three durable mental models and their companion one-picture visuals from [**On AI: three ideas that are informing my thinking**](https://aarora79.github.io/explainers/on-ai/) (David Deutsch on the infinite frontier of knowledge, Sayash Kapoor and Arvind Narayanan on AI as normal technology gated by real-world verification, and Terence Tao on human and machine intelligence sharing one space).
-2. **Part 2 · Inflection Points in the Last 12 Months & Beyond (Slides 5-6, ~8 min):** Reasoning models solving Olympiad and formal research math (`Lean`), agents doing real software work behind MCP gateways, generative UIs and two-host audio, private open-weight models running offline on a laptop (`Meru` + `Ollama`), scientific AI (`AlphaFold`, `GraphCast`), plus a longer-horizon callout on the gigawatt energy wall and [**orbital data centers**](https://aarora79.github.io/orbital-data-centers/).
+2. **Part 2 · Inflection Points in the Last 12 Months & Beyond (Slides 5-6, ~8 min):** Reasoning models solving Olympiad and formal research math (`Lean`), agents doing real software work behind MCP gateways, generative UIs and two-host audio, private open-weight models running offline on a laptop (`Meru` + `Ollama`), scientific AI (`AlphaFold`, `GraphCast`), plus a longer-horizon callout on the gigawatt energy wall and solar-powered orbital data centers.
 3. **Part 3 · What You Can Do as a High Schooler Right Now (Slides 7-17, ~40 min + Q&A):** Playable high school HTML explainers across Physics, Biology, and Economics, a live 45-second speed-build, Feynman Recipe prompt structure, the 60-second "Spot the Two AI Lies" verification game, a 2-round hands-on build lab, and the free four-tool student stack.
 
 ## Live Workshop Kit
@@ -40,7 +40,7 @@ Every web asset in this repository is self-contained HTML, CSS, SVG, and vanilla
 ## Further Reading & Open-Source Learning Paths
 
 - **[`explainers/on-ai`](https://aarora79.github.io/explainers/on-ai/):** Visual essay on three ideas anchoring how to think about AI (David Deutsch, Sayash Kapoor & Arvind Narayanan, and Terence Tao).
-- **[`aarora79.github.io`](https://aarora79.github.io/):** Full gallery of technical explainers, architecture infographics, and online books (such as [`k8s-book`](https://aarora79.github.io/k8s-book/) and [`orbital-data-centers`](https://aarora79.github.io/orbital-data-centers/)).
+- **[`aarora79.github.io`](https://aarora79.github.io/):** Full gallery of technical explainers, architecture infographics, and online books (such as [`k8s-book`](https://aarora79.github.io/k8s-book/)).
 - **[`ai-everyday-life`](https://github.com/aarora79/ai-everyday-life):** Weekend introduction to practical AI workflows for non-coders.
 - **[`ai-learning-path`](https://github.com/aarora79/ai-learning-path):** Six-week hands-on curriculum covering Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), local models, and agents.
 - **[`meru`](https://github.com/aarora79/meru):** Private personal AI assistant running open-weight models locally on Mac, Linux, and Windows via Ollama.
