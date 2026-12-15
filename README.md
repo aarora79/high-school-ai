@@ -1,8 +1,12 @@
 # Build Your Own Interactive Textbook: High School AI Workshop
 
+<img src="img/logo.png" alt="Interactive Textbook AI Studio Logo" width="88" align="left" style="margin-right:16px;margin-bottom:8px">
+
 A 60-minute hands-on AI workshop and student toolkit for grades 9 through 12 (ages 14 to 18). Students use reusable prompt **Recipes** to turn verified class notes into playable HTML simulations, printable A4 exam posters, two-host audio study guides, and no-spoilers Socratic practice sessions.
 
-**Live Workshop Hub:** [https://aarora79.github.io/high-school-ai/](https://aarora79.github.io/high-school-ai/)
+**Live Workshop Hub:** [https://aarora79.github.io/high-school-ai/](https://aarora79.github.io/high-school-ai/) · **Logo Assets:** [`img/logo.svg`](img/logo.svg) · [`img/logo.png`](img/logo.png)
+
+<br clear="left">
 
 ## Live Workshop Kit
 
