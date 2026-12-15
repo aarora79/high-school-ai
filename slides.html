@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Amit Arora">
-<meta name="description" content="60-minute High School AI Workshop slide deck (Grades 9-12): live showcase, 5 shifts in AI, Feynman recipes, Spot the AI Lie game, 2-round hands-on lab, and free student study stack.">
+<meta name="description" content="60-minute High School AI Workshop slide deck (Grades 9-12): how to think about AI (on-ai), 12-month inflection points in math and agents, and a 40-minute hands-on interactive textbook studio.">
 <title>Build Your Own Interactive Textbook: High School AI Studio</title>
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="icon" type="image/png" href="img/logo.png">
@@ -46,7 +46,7 @@
            container-type: inline-size; }
   .slide { position: relative; width: 1280px; height: 720px; transform-origin: top left;
            transform: scale(calc(100cqw / 1280px)); background: var(--cream); overflow: hidden;
-           padding: 58px 80px 72px; box-shadow: 0 6px 24px rgba(20, 24, 28, 0.12); }
+           padding: 56px 80px 72px; box-shadow: 0 6px 24px rgba(20, 24, 28, 0.12); }
   @supports not (width: 1cqw) { .slide { transform: none; } .frame { aspect-ratio: auto; width: 1280px; } }
 
   .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--teal); }
@@ -58,7 +58,7 @@
   .kicker { font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
             color: var(--teal); margin: 0 0 12px; }
   h1 { font-size: 66px; line-height: 1.03; margin: 0; letter-spacing: -0.03em; max-width: 15ch; }
-  h2 { font-size: 40px; line-height: 1.14; margin: 0 0 18px; letter-spacing: -0.02em; max-width: 30ch; }
+  h2 { font-size: 40px; line-height: 1.14; margin: 0 0 18px; letter-spacing: -0.02em; max-width: 31ch; }
   h3 { font-size: 22px; margin: 0 0 6px; color: var(--ink); }
   p, li { font-size: 20px; line-height: 1.44; color: var(--ink-2); }
   p { margin: 0 0 12px; }
@@ -84,8 +84,9 @@
   .card p { font-size: 17.5px; line-height: 1.42; margin: 0; }
   .card.gold { border-top-color: var(--gold); }
   .card.coral { border-top-color: var(--coral); }
-  .card .stat { display: block; font-family: var(--mono); font-size: 26px; font-weight: 700;
+  .card .stat { display: block; font-family: var(--mono); font-size: 24px; font-weight: 700;
                  color: var(--teal-dark); margin-bottom: 5px; }
+  .card.coral .stat { color: #9A2B10; }
 
   table { border-collapse: collapse; width: 100%; font-size: 18px; background: #fff;
            border-radius: 12px; overflow: hidden; border: 1px solid var(--tile); }
@@ -93,14 +94,32 @@
   th { background: var(--teal); color: #fff; font-weight: 600; }
   tr.best td { background: var(--gold-soft); }
 
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-  .box { background: #fff; border: 1px solid var(--tile); border-radius: 14px; padding: 20px 24px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .box { background: #fff; border: 1px solid var(--tile); border-radius: 14px; padding: 18px 22px; }
   .box.teal { background: var(--teal-soft); border-color: #bfdcda; }
   .box.gold { background: var(--gold-soft); border-color: #f0d9a8; }
   .box.coral { background: var(--coral-soft); border-color: #f4bda9; }
   .box h3 { margin-bottom: 8px; }
   .box ul { margin: 0; padding-left: 22px; }
-  .box li { font-size: 18.5px; margin-bottom: 6px; }
+  .box li { font-size: 18px; margin-bottom: 6px; line-height: 1.4; }
+
+  .horizon-callout {
+    margin-top: 16px; background: #14181C; color: #FFFDF7;
+    border-radius: 14px; border-left: 8px solid var(--gold);
+    padding: 15px 22px; display: grid; grid-template-columns: 230px 1fr; gap: 18px; align-items: center;
+  }
+  .horizon-callout .h-tag {
+    font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 4px;
+  }
+  .horizon-callout .h-title {
+    font-size: 20px; font-weight: 800; color: #FFFDF7; line-height: 1.2; margin: 0;
+  }
+  .horizon-callout p {
+    margin: 0; font-size: 16.5px; line-height: 1.42; color: #DFE8E6;
+  }
+  .horizon-callout a { color: var(--gold); font-weight: 700; }
+  .horizon-callout code { background: rgba(233, 168, 44, 0.18); color: #F9D27A; }
 
   /* Title and closing slides: Meru dark teal, logo on its cream tile, QR card on right. */
   .slide.cover { background: var(--teal-dark); color: #fff; display: flex; flex-direction: column;
@@ -110,9 +129,9 @@
                  border-radius: 30px; margin-bottom: 24px; }
   .cover h1 { color: #fff; max-width: 15ch; }
   .cover h1 .accent { color: var(--gold); }
-  .cover .tag { font-size: 27px; color: #e6f2f1; margin: 16px 0 12px; max-width: 30ch; line-height: 1.38; }
+  .cover .tag { font-size: 25px; color: #e6f2f1; margin: 16px 0 12px; max-width: 33ch; line-height: 1.36; }
   .cover .origin { font-size: 18px; color: #a9d4d1; max-width: 48ch; line-height: 1.45; }
-  .cover .meta { margin-top: 26px; font-size: 17px; color: #cfe6e4; }
+  .cover .meta { margin-top: 24px; font-size: 17px; color: #cfe6e4; }
   .cover .meta b { color: var(--gold); }
   .cover .meta a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
   .cover .tag a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
@@ -187,7 +206,7 @@
   </symbol>
 </svg>
 
-  <div class="hud">
+<div class="hud">
   <a href="index.html">&larr; Workshop Hub</a>
   <a href="examples/projectile-motion-explainer.html">Physics</a>
   <a href="examples/enzyme-reaction-explainer.html">Biology</a>
@@ -204,8 +223,8 @@
 <div class="frame" id="s1"><section class="slide cover" aria-label="Title">
   <svg class="logo" role="img" aria-label="Interactive Textbook AI Studio logo: open book with curve, slider, and AI spark"><use href="#logo"/></svg>
   <h1>Build Your Own <span class="accent">Interactive Textbook</span></h1>
-  <p class="tag">A 60-minute hands-on AI studio for grades 9 through 12.</p>
-  <p class="origin">Turn class notes into playable HTML simulations, one-page exam posters, two-host audio guides, and Socratic practice drills.</p>
+  <p class="tag">Where AI stands today, what changed in the last 12 months, and a hands-on studio for grades 9 through 12.</p>
+  <p class="origin">Turn real class notes into playable HTML simulations, one-page exam posters, two-host audio guides, and Socratic practice drills.</p>
   <p class="meta"><a href="https://aarora79.github.io/"><b>Amit Arora</b></a> &#183; AWS &amp; Georgetown University &#183; <a href="https://aarora79.github.io/high-school-ai/">aarora79.github.io/high-school-ai</a></p>
   <div class="qr-card">
     <a href="https://aarora79.github.io/high-school-ai/">
@@ -214,13 +233,134 @@
     </a>
   </div>
   <nav class="nav" aria-label="Slides"><span aria-hidden="true">&#8592;</span><a href="#s2" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:00 - 00:01:</b> Welcome students. Set the expectation right away: asking AI to do homework weakens your brain, while using AI as a visual studio to build playable textbooks makes hard subjects click fast.</div>
+  <div class="speaker-note"><b>00:00 - 00:01:</b> Welcome students. Tell them how the hour splits: 15 minutes on how to think clearly about AI and what shifted in the last year, followed by 40 minutes of hands-on building for their own classes.</div>
 </section></div>
 
 <!-- 2 -->
-<div class="frame" id="s2"><section class="slide" aria-label="Live showcase">
-  <p class="kicker">Cold open &#183; 00:00 to 00:04</p>
-  <h2>Stop settling for walls of chat text. Build models you can poke.</h2>
+<div class="frame" id="s2"><section class="slide" aria-label="Session arc">
+  <p class="kicker">Today's 60-minute arc &#183; 00:01 to 00:02</p>
+  <h2>Three questions we will answer in the next hour</h2>
+  <div class="cards">
+    <div class="card">
+      <span class="stat">Part 1 &#183; 5m</span>
+      <h3>How to Think About AI</h3>
+      <p>Three durable mental models from <a href="https://aarora79.github.io/explainers/on-ai/"><b>explainers/on-ai</b></a> that cut past daily hype and doom headlines.</p>
+    </div>
+    <div class="card gold">
+      <span class="stat">Part 2 &#183; 8m</span>
+      <h3>The Last 12 Months</h3>
+      <p>Key inflection points: reasoning models solving hard math, agents doing real code work, generative UIs, and private laptop AI, plus what sits beyond the horizon.</p>
+    </div>
+    <div class="card coral">
+      <span class="stat">Part 3 &#183; 42m</span>
+      <h3>What You Can Do Today</h3>
+      <p><b>Main focus of our session:</b> playable STEM &amp; social-science demos, Feynman Recipes, catching AI lies, and your 23-minute hands-on build lab.</p>
+    </div>
+  </div>
+  <div class="box teal" style="margin-top:20px">
+    <p style="margin:0;font-size:19px"><b>Goal by minute 60:</b> Every person in this room leaves with a working interactive study tool built for an upcoming test on your own schedule, plus clear habits to verify every number and fact.</p>
+  </div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Three-part roadmap<span class="num">2 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s1" aria-label="Previous slide">&#8592;</a><a href="#s3" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:01 - 00:02:</b> Point to Part 3 in coral so 9th-12th graders know they are not sitting through an hour lecture: two-thirds of the session is live demos, games, and building on their own laptops.</div>
+</section></div>
+
+<!-- 3 -->
+<div class="frame" id="s3"><section class="slide" aria-label="How to think about AI">
+  <p class="kicker">Part 1 &#183; Where we are now (00:02 to 00:07)</p>
+  <h2>Three ideas for thinking clearly about AI</h2>
+  <div class="cards">
+    <div class="card">
+      <span class="stat">1 &#183; Deutsch</span>
+      <h3>Knowledge Is Infinite</h3>
+      <p><i>David Deutsch:</i> The frontier of knowledge has no finish line. AI speeds up known problems, and solving them uncovers brand-new problems nobody knew existed.</p>
+    </div>
+    <div class="card gold">
+      <span class="stat">2 &#183; Normal Tech</span>
+      <h3>Verification Sets the Limit</h3>
+      <p><i><a href="https://www.normaltech.ai/">Kapoor &amp; Narayanan</a>:</i> The <b>task</b> sets the ceiling. Compute lifts some tasks, yet real-world <b>verification</b> (tests, units, sources) gates what you can trust.</p>
+    </div>
+    <div class="card">
+      <span class="stat">3 &#183; Tao</span>
+      <h3>Human + Model Space</h3>
+      <p><i><a href="https://teorth.github.io/tao-web/ai-views.html">Terence Tao</a>:</i> Humans are not the sole planet in the cognitive universe. Ask what <b>you and a model can build together</b> that neither could alone.</p>
+    </div>
+  </div>
+  <div class="box gold" style="margin-top:20px">
+    <p style="margin:0;font-size:18.5px"><b>Full visual essay (<a href="https://aarora79.github.io/explainers/on-ai/">aarora79.github.io/explainers/on-ai</a>):</b> In my daily engineering work, I do far more with AI than a year ago, explore ideas with better models every six months, and work on problems I did not know existed a few months back.</p>
+  </div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Part 1: Mental models<span class="num">3 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s2" aria-label="Previous slide">&#8592;</a><a href="#s4" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:02 - 00:07:</b> Reassure high schoolers: AI does not mean humans run out of meaningful work (Deutsch). Instead, verification becomes a superpower (Kapoor/Narayanan), and pairing human judgment with machine speed opens new territory (Tao).</div>
+</section></div>
+
+<!-- 4 -->
+<div class="frame" id="s4"><section class="slide" aria-label="12-month inflection points part 1">
+  <p class="kicker">Part 2 &#183; Inflection points in the last 12 months (00:07 to 00:11)</p>
+  <h2>What changed this year: math proofs, real agents, and live UI</h2>
+  <div class="cards">
+    <div class="card">
+      <span class="stat">01 &#183; Math</span>
+      <h3>Hard Math Problems Solved</h3>
+      <p>Reasoning models pause to search proof trees, run Python checks, and verify formal steps in <code>Lean</code>, tackling Olympiad problems and assisting research math.</p>
+    </div>
+    <div class="card gold">
+      <span class="stat">02 &#183; Agents</span>
+      <h3>Agents Doing Real Work</h3>
+      <p>Agents stepped out of chat boxes to triage issue backlogs, write and test code, review pull requests, and call tools via <b>MCP</b> security gateways.</p>
+    </div>
+    <div class="card">
+      <span class="stat">03 &#183; Live UI</span>
+      <h3>Interfaces Built on Demand</h3>
+      <p>Models compile playable HTML simulations, crisp vector diagrams, one-page A4 posters, and two-host <a href="https://notebooklm.google.com/">NotebookLM</a> audio podcasts in seconds.</p>
+    </div>
+  </div>
+  <div class="box teal" style="margin-top:20px">
+    <p style="margin:0;font-size:18.5px"><b>Measuring agents in the real world:</b> Projects like <a href="https://github.com/agentic-community/mcp-gateway-registry">mcp-gateway-registry</a> govern agent tool access, while <a href="https://github.com/aarora79/agentic-coding-harness-benchmarks">agentic-coding-harness-benchmarks</a> test quality vs. cost. New models move the curve, yet harnesses and passing tests still decide the result.</p>
+  </div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Part 2: 12-month inflection points<span class="num">4 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s3" aria-label="Previous slide">&#8592;</a><a href="#s5" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:07 - 00:11:</b> Connect back to Slide 3: math proofs work because Lean verifies every step; coding agents work because automated test suites verify whether the code actually runs.</div>
+</section></div>
+
+<!-- 5 -->
+<div class="frame" id="s5"><section class="slide" aria-label="12-month inflection points part 2 and beyond the horizon">
+  <p class="kicker">Part 2 &#183; Inflection points &amp; the horizon ahead (00:11 to 00:15)</p>
+  <h2>Private laptop models, scientific discovery, and what comes next</h2>
+  <div class="two-col">
+    <div class="box teal">
+      <h3>04 &#183; Private Laptop Models (<a href="https://github.com/aarora79/meru">Meru</a> + <a href="https://ollama.com/">Ollama</a>)</h3>
+      <ul>
+        <li>Small open-weight models leaped ahead in 12 months and run offline on a regular laptop.</li>
+        <li>Zero API bill, zero cloud login, and zero private notes leaving your room.</li>
+        <li>Every local tool call asks permission first and writes to a readable audit log.</li>
+      </ul>
+    </div>
+    <div class="box gold">
+      <h3>05 &#183; Science Engines: Proteins &amp; Weather</h3>
+      <ul>
+        <li><a href="https://alphafold.ebi.ac.uk/">AlphaFold</a> predicted 200M+ 3D protein shapes, accelerating medicine and enzyme design.</li>
+        <li><a href="https://deepmind.google/discover/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/">GraphCast</a> forecasts 10-day global storm tracks in under 60 seconds.</li>
+        <li>Classroom biology, chemistry, physics, and calculus power these breakthroughs.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="horizon-callout">
+    <div>
+      <span class="h-tag">Beyond the immediate</span>
+      <p class="h-title">The Energy Wall &amp; Orbital Data Centers</p>
+    </div>
+    <p>Giant AI clusters are hitting gigawatt electric-grid and water-cooling limits on Earth. Longer-horizon engineering studies (<a href="https://aarora79.github.io/orbital-data-centers/">aarora79.github.io/orbital-data-centers</a>, Google Project Suncatcher) explore solar-powered compute clusters in space radiating heat via high school physics (<code>Q = &epsilon;&sigma;AT<sup>4</sup></code>).</p>
+  </div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Part 2: Local AI, science &amp; horizon<span class="num">5 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s4" aria-label="Previous slide">&#8592;</a><a href="#s6" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:11 - 00:15:</b> Emphasize the contrast: today you can run strong private AI on your own laptop, while looking 5 to 10 years out, scaling global AI compute runs straight into AP Physics thermodynamics and orbital engineering.</div>
+</section></div>
+
+<!-- 6 -->
+<div class="frame" id="s6"><section class="slide" aria-label="Part 3 live high school demos">
+  <p class="kicker">Part 3 &#183; What you can do as a high schooler (00:15 to 00:18)</p>
+  <h2>Your turn: stop settling for chat text. Build models you can poke.</h2>
   <div class="cards">
     <div class="card">
       <span class="stat">AP Physics</span>
@@ -239,16 +379,16 @@
     </div>
   </div>
   <div class="box teal" style="margin-top:20px">
-    <p style="margin:0;font-size:19px"><b>See more real-world explainers &amp; infographics:</b> Browse technical primers, single-sheet A4 posters, and open books built with these exact same Recipes at <a href="https://aarora79.github.io/"><b>aarora79.github.io</b></a>.</p>
+    <p style="margin:0;font-size:19px"><b>How I learn hard topics myself:</b> Whenever I tackle a new technical subject, I use these same Recipes to build interactive explainers and one-page infographics on <a href="https://aarora79.github.io/"><b>aarora79.github.io</b></a>.</p>
   </div>
-  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Live showcase<span class="num">2 / 14</span></div>
-  <nav class="nav" aria-label="Slides"><a href="#s1" aria-label="Previous slide">&#8592;</a><a href="#s3" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:01 - 00:04:</b> Click open the three high school interactive HTML demos across Physics, Biology, and Economics, and show aarora79.github.io so students see how professionals use the same visual recipe habit at work.</div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Part 3: Playable study tools<span class="num">6 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s5" aria-label="Previous slide">&#8592;</a><a href="#s7" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:15 - 00:18:</b> Pivot into Part 3 (the 40-minute hands-on core). Click open the Physics, Biology, and Economics HTML explainers so every student sees how Terence Tao's "human + model" partnership looks for Monday's test.</div>
 </section></div>
 
-<!-- 3 -->
-<div class="frame" id="s3"><section class="slide" aria-label="45-second speed build">
-  <p class="kicker">Live demo &#183; 00:04 to 00:07</p>
+<!-- 7 -->
+<div class="frame" id="s7"><section class="slide" aria-label="45-second speed build">
+  <p class="kicker">Part 3 &#183; Live demo (00:18 to 00:21)</p>
   <h2>Name one topic from class this week. Watch Recipe 1 build it live.</h2>
   <div class="two-col">
     <ul class="points">
@@ -267,92 +407,14 @@ a [GRADE] student in [CLASS].
 5. Top 3 Exam Traps callout box
 6. 3-question hidden-answer quiz</pre>
   </div>
-  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; 45-second live build<span class="num">3 / 14</span></div>
-  <nav class="nav" aria-label="Slides"><a href="#s2" aria-label="Previous slide">&#8592;</a><a href="#s4" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:04 - 00:07:</b> Ask a front-row student for a real topic from this week's classes, paste Recipe 1 live, and drag the sliders together once it renders.</div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; 45-second live build<span class="num">7 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s6" aria-label="Previous slide">&#8592;</a><a href="#s8" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:18 - 00:21:</b> Ask a front-row student for a real topic from this week's classes, paste Recipe 1 live, and drag the sliders together once it renders.</div>
 </section></div>
 
-<!-- 4 -->
-<div class="frame" id="s4"><section class="slide" aria-label="Five shifts in AI part 1">
-  <p class="kicker">What is new in AI &#183; 00:07 to 00:12</p>
-  <h2>Five shifts moving AI past plain text chat</h2>
-  <div class="cards">
-    <div class="card">
-      <span class="stat">01 &#183; UI</span>
-      <h3>Generative Interfaces</h3>
-      <p>Models write and render playable HTML simulations, vector SVG diagrams, print-ready A4 posters, and two-host audio podcasts on demand.</p>
-    </div>
-    <div class="card gold">
-      <span class="stat">02 &#183; Think</span>
-      <h3>Step-by-Step Reasoning</h3>
-      <p>Reasoning models pause before answering to test logic, run Python math checks, and catch algebra slips, yet still fail on bad assumptions.</p>
-    </div>
-    <div class="card">
-      <span class="stat">03 &#183; MCP</span>
-      <h3>Agents &amp; Tool Plugs</h3>
-      <p><b>Model Context Protocol (MCP)</b> works like a universal USB-C port connecting AI agents to calculators, files, and code behind security gateways.</p>
-    </div>
-  </div>
-  <div class="box gold" style="margin-top:20px">
-    <p style="margin:0;font-size:19px"><b>Why security gateways matter:</b> Connecting an AI agent to real tools without guardrails is dangerous. Open-source projects like <a href="https://github.com/agentic-community/mcp-gateway-registry">mcp-gateway-registry</a> govern which tools an agent can touch.</p>
-  </div>
-  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Advances in AI<span class="num">4 / 14</span></div>
-  <nav class="nav" aria-label="Slides"><a href="#s3" aria-label="Previous slide">&#8592;</a><a href="#s5" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:07 - 00:12:</b> Keep MCP concrete: USB-C port for AI tools. Mention how reasoning models pause to check work on scratch paper before replying.</div>
-</section></div>
-
-<!-- 5 -->
-<div class="frame" id="s5"><section class="slide" aria-label="Five shifts in AI part 2">
-  <p class="kicker">What is new in AI &#183; 00:12 to 00:16</p>
-  <h2>From private models on your laptop to folding proteins &amp; forecasting storms</h2>
-  <div class="two-col">
-    <div class="box teal">
-      <h3>04 &#183; Private Laptop Models (<a href="https://github.com/aarora79/meru">Meru</a> + <a href="https://ollama.com/">Ollama</a>)</h3>
-      <ul>
-        <li>Open-weight models run offline on your own Mac, Linux, or Windows machine.</li>
-        <li>No API bill, no cloud account, and zero private notes leaving your room.</li>
-        <li>Every tool call asks permission first and writes to an audit log you can read.</li>
-      </ul>
-    </div>
-    <div class="box gold">
-      <h3>05 &#183; AI for Biology, Medicine &amp; Climate</h3>
-      <ul>
-        <li><a href="https://alphafold.ebi.ac.uk/">AlphaFold</a> predicted 200M+ 3D protein shapes from amino-acid letters, speeding medicine and enzyme discovery.</li>
-        <li>Weather models like <a href="https://deepmind.google/discover/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/">GraphCast</a> forecast 10-day global storm tracks in under 60 seconds.</li>
-        <li>High school biology, chemistry, and calculus power today's biggest scientific breakthroughs.</li>
-      </ul>
-    </div>
-  </div>
-  <div style="margin-top:16px">
-    <svg viewBox="0 0 1120 116" width="100%" height="auto" role="img" aria-label="AI protein folding and drug design pipeline">
-      <rect x="0" y="0" width="1120" height="116" rx="12" fill="#FFFFFF" stroke="#E6E1D6" stroke-width="1.5"/>
-      <rect x="22" y="18" width="292" height="80" rx="9" fill="#FBF1DC" stroke="#14181C" stroke-width="2"/>
-      <text x="168" y="50" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#14181C">1D Amino-Acid Sequence</text>
-      <text x="168" y="76" text-anchor="middle" font-family="monospace" font-size="15" fill="#0A5453">Chain of chemical letters</text>
-
-      <line x1="322" y1="58" x2="394" y2="58" stroke="#14181C" stroke-width="2.5"/>
-      <polygon points="394,51 408,58 394,65" fill="#14181C"/>
-
-      <rect x="414" y="18" width="292" height="80" rx="9" fill="#E3F1F0" stroke="#14181C" stroke-width="2"/>
-      <text x="560" y="50" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#14181C">3D Protein Folding AI</text>
-      <text x="560" y="76" text-anchor="middle" font-family="monospace" font-size="15" fill="#0A5453">200M+ AlphaFold structures</text>
-
-      <line x1="714" y1="58" x2="786" y2="58" stroke="#14181C" stroke-width="2.5"/>
-      <polygon points="786,51 800,58 786,65" fill="#14181C"/>
-
-      <rect x="806" y="18" width="292" height="80" rx="9" fill="#FFFDF7" stroke="#14181C" stroke-width="2"/>
-      <text x="952" y="50" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#14181C">New Medicines &amp; Enzymes</text>
-      <text x="952" y="76" text-anchor="middle" font-family="monospace" font-size="15" fill="#E4552F">Targets active sites fast</text>
-    </svg>
-  </div>
-  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Local privacy &amp; AI for science<span class="num">5 / 14</span></div>
-  <nav class="nav" aria-label="Slides"><a href="#s4" aria-label="Previous slide">&#8592;</a><a href="#s6" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:12 - 00:16:</b> Connect back to the Biology Enzyme demo from Slide 2: AlphaFold won the 2024 Nobel Prize in Chemistry for predicting the exact 3D active-site pockets students learn about in high school biology!</div>
-</section></div>
-
-<!-- 6 -->
-<div class="frame" id="s6"><section class="slide" aria-label="Recipes vs one-line prompts">
-  <p class="kicker">Prompt craft &#183; 00:16 to 00:19</p>
+<!-- 8 -->
+<div class="frame" id="s8"><section class="slide" aria-label="Recipes vs one-line prompts">
+  <p class="kicker">Part 3 &#183; Prompt craft (00:21 to 00:23)</p>
   <h2>Why one-line prompts disappoint, and how a Recipe fixes output</h2>
   <div class="two-col">
     <div class="box coral">
@@ -374,15 +436,15 @@ a [GRADE] student in [CLASS].
       </ul>
     </div>
   </div>
-  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Anatomy of a Recipe<span class="num">6 / 14</span></div>
-  <nav class="nav" aria-label="Slides"><a href="#s5" aria-label="Previous slide">&#8592;</a><a href="#s7" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:16 - 00:19:</b> Engineers save reusable Recipes (Skills, Gems, Projects) instead of improvising prompts from scratch every night.</div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Anatomy of a Recipe<span class="num">8 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s7" aria-label="Previous slide">&#8592;</a><a href="#s9" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:21 - 00:23:</b> Engineers save reusable Recipes (Skills, Gems, Projects) instead of improvising prompts from scratch every night.</div>
 </section></div>
 
-<!-- 7 -->
-<div class="frame" id="s7"><section class="slide" aria-label="Spot the two AI lies">
-  <p class="kicker">60-second challenge &#183; 00:19 to 00:22</p>
-  <h2>Spot the two confident AI lies</h2>
+<!-- 9 -->
+<div class="frame" id="s9"><section class="slide" aria-label="Spot the two AI lies">
+  <p class="kicker">Part 3 &#183; Verification warmup (00:23 to 00:26)</p>
+  <h2>Remember "verification sets the limit"? Spot the two AI lies.</h2>
   <p>Both AI study paragraphs sound textbook-polished. Each one hides a factual blunder. Can you find both?</p>
   <div class="two-col">
     <div class="card">
@@ -401,14 +463,14 @@ a [GRADE] student in [CLASS].
     </div>
   </div>
   <button type="button" class="reveal-btn" id="revealLiesBtn">Click to Reveal Both AI Lies</button>
-  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Verification warmup<span class="num">7 / 14</span></div>
-  <nav class="nav" aria-label="Slides"><a href="#s6" aria-label="Previous slide">&#8592;</a><a href="#s8" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:19 - 00:22:</b> Give the room 60 seconds to debate with a neighbor. Take one STEM hand and one History hand before clicking Reveal. State the rule: AI sounds most confident right before inventing a fact.</div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Verification warmup<span class="num">9 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s8" aria-label="Previous slide">&#8592;</a><a href="#s10" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:23 - 00:26:</b> Tie directly back to Idea #2 from Part 1 (Kapoor &amp; Narayanan): verification gates AI. Give the room 60 seconds to spot both errors before clicking Reveal.</div>
 </section></div>
 
-<!-- 8 -->
-<div class="frame" id="s8"><section class="slide divider" aria-label="Hands-on studio Round 1">
-  <p class="kicker">Hands-on studio &#183; Round 1 (00:22 to 00:33)</p>
+<!-- 10 -->
+<div class="frame" id="s10"><section class="slide divider" aria-label="Hands-on studio Round 1">
+  <p class="kicker">Hands-on studio &#183; Round 1 (00:26 to 00:36)</p>
   <h2>Build your interactive explainer</h2>
   <p class="lede">Open <a href="https://aarora79.github.io/high-school-ai/"><b>aarora79.github.io/high-school-ai</b></a> on your laptop or Chromebook. No sign-up on the hub page.</p>
   <div class="cards" style="margin-top:22px">
@@ -428,14 +490,14 @@ a [GRADE] student in [CLASS].
       <p>Chatbot only gave raw code? Paste that HTML into Section 2 (<b>Live HTML Runner</b>) right on the hub page!</p>
     </div>
   </div>
-  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Hands-on Round 1<span class="num">8 / 14</span></div>
-  <nav class="nav" aria-label="Slides"><a href="#s7" aria-label="Previous slide">&#8592;</a><a href="#s9" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:22 - 00:33 (11 min):</b> Walk the aisles. Get every student past topic selection within 60 seconds, and point locked-down Chromebook users to the Live HTML Runner box on index.html.</div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Hands-on Round 1<span class="num">10 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s9" aria-label="Previous slide">&#8592;</a><a href="#s11" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:26 - 00:36 (10 min):</b> Walk the aisles. Get every student past topic selection within 60 seconds, and point locked-down Chromebook users to the Live HTML Runner box on index.html.</div>
 </section></div>
 
-<!-- 9 -->
-<div class="frame" id="s9"><section class="slide" aria-label="Hands-on studio Round 2">
-  <p class="kicker">Hands-on studio &#183; Round 2 (00:33 to 00:40)</p>
+<!-- 11 -->
+<div class="frame" id="s11"><section class="slide" aria-label="Hands-on studio Round 2">
+  <p class="kicker">Hands-on studio &#183; Round 2 (00:36 to 00:43)</p>
   <h2>Never stop at Draft 1. Audit it or print an A4 poster.</h2>
   <div class="two-col">
     <div class="box teal">
@@ -455,14 +517,14 @@ a [GRADE] student in [CLASS].
       </ul>
     </div>
   </div>
-  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Hands-on Round 2<span class="num">9 / 14</span></div>
-  <nav class="nav" aria-label="Slides"><a href="#s8" aria-label="Previous slide">&#8592;</a><a href="#s10" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:33 - 00:40 (7 min):</b> Call out Round 2 clearly so everyone sends at least one critical follow-up prompt. Pick 2-3 students (mix STEM and humanities) for the 5-minute demo reel next.</div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Hands-on Round 2<span class="num">11 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s10" aria-label="Previous slide">&#8592;</a><a href="#s12" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:36 - 00:43 (7 min):</b> Call out Round 2 clearly so everyone sends at least one critical follow-up prompt. Pick 2-3 students (mix STEM and humanities) for the 5-minute demo reel next.</div>
 </section></div>
 
-<!-- 10 -->
-<div class="frame" id="s10"><section class="slide" aria-label="Student demo reel">
-  <p class="kicker">Show &amp; tell &#183; 00:40 to 00:45</p>
+<!-- 12 -->
+<div class="frame" id="s12"><section class="slide" aria-label="Student demo reel">
+  <p class="kicker">Show &amp; tell &#183; 00:43 to 00:48</p>
   <h2>Student demo reel: 90 seconds per builder</h2>
   <div class="cards">
     <div class="card">
@@ -484,14 +546,14 @@ a [GRADE] student in [CLASS].
   <div class="box gold" style="margin-top:22px">
     <p style="margin:0;font-size:19px"><b>You own the file:</b> Click <b>Download .html File</b> on the hub runner to keep your explainer offline, share it with your study group, or publish it on <a href="https://pages.github.com/">GitHub Pages</a>.</p>
   </div>
-  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Student demos<span class="num">10 / 14</span></div>
-  <nav class="nav" aria-label="Slides"><a href="#s9" aria-label="Previous slide">&#8592;</a><a href="#s11" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:40 - 00:45 (5 min):</b> Applaud students who caught a subtle mistake in Round 2 just as much as students with a flashy animation!</div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Student demos<span class="num">12 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s11" aria-label="Previous slide">&#8592;</a><a href="#s13" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:43 - 00:48 (5 min):</b> Applaud students who caught a subtle mistake in Round 2 just as much as students with a flashy animation!</div>
 </section></div>
 
-<!-- 11 -->
-<div class="frame" id="s11"><section class="slide" aria-label="Free four-tool student stack">
-  <p class="kicker">Take-home stack &#183; 00:45 to 00:49</p>
+<!-- 13 -->
+<div class="frame" id="s13"><section class="slide" aria-label="Free four-tool student stack">
+  <p class="kicker">Take-home stack &#183; 00:48 to 00:51</p>
   <h2>Four free tools, matched to the job each one does best</h2>
   <table>
     <thead><tr><th style="width:22%">Tool</th><th style="width:34%">Best study job</th><th style="width:24%">Power move</th><th style="width:20%">Trap to watch</th></tr></thead>
@@ -502,14 +564,14 @@ a [GRADE] student in [CLASS].
       <tr><td><b><a href="https://pages.github.com/">GitHub Pages</a></b></td><td>Publishing saved <code>.html</code> explainers as a portfolio</td><td>Free <code>yourname.github.io</code> site for clubs/apps</td><td>Never commit private personal info</td></tr>
     </tbody>
   </table>
-  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Free student toolkit<span class="num">11 / 14</span></div>
-  <nav class="nav" aria-label="Slides"><a href="#s10" aria-label="Previous slide">&#8592;</a><a href="#s12" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:45 - 00:49:</b> Highlight NotebookLM in gold as the safest daily school tool because it grounds every answer in the PDFs and slides the student uploads.</div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Free student toolkit<span class="num">13 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s12" aria-label="Previous slide">&#8592;</a><a href="#s14" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:48 - 00:51:</b> Highlight NotebookLM in gold as the safest daily school tool because it grounds every answer in the PDFs and slides the student uploads.</div>
 </section></div>
 
-<!-- 12 -->
-<div class="frame" id="s12"><section class="slide" aria-label="Three study habits">
-  <p class="kicker">Cognitive guardrails &#183; 00:49 to 00:52</p>
+<!-- 14 -->
+<div class="frame" id="s14"><section class="slide" aria-label="Three study habits">
+  <p class="kicker">Cognitive guardrails &#183; 00:51 to 00:53</p>
   <h2>Three habits so AI makes your brain stronger, never dependent</h2>
   <div class="cards">
     <div class="card">
@@ -531,17 +593,21 @@ a [GRADE] student in [CLASS].
   <div class="box teal" style="margin-top:20px">
     <p style="margin:0;font-size:19px"><b>Exam-day check:</b> Your laptop stays in your backpack during finals and AP exams. Use AI to build intuition that walks into the test room inside your own head.</p>
   </div>
-  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Study guardrails<span class="num">12 / 14</span></div>
-  <nav class="nav" aria-label="Slides"><a href="#s11" aria-label="Previous slide">&#8592;</a><a href="#s13" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:49 - 00:52:</b> Memory forms during active recall on blank paper, never while passively skimming an AI solution.</div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Study guardrails<span class="num">14 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s13" aria-label="Previous slide">&#8592;</a><a href="#s15" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:51 - 00:53:</b> Memory forms during active recall on blank paper, never while passively skimming an AI solution.</div>
 </section></div>
 
-<!-- 13 -->
-<div class="frame" id="s13"><section class="slide" aria-label="Where to go deeper">
-  <p class="kicker">Keep building</p>
-  <h2>Free open-source learning paths after today</h2>
+<!-- 15 -->
+<div class="frame" id="s15"><section class="slide" aria-label="Where to go deeper">
+  <p class="kicker">Keep building &#183; 00:53 to 00:54</p>
+  <h2>Free open-source explainers and learning paths after today</h2>
   <div class="cards two">
     <div class="card">
+      <h3><a href="https://aarora79.github.io/explainers/on-ai/">explainers/on-ai</a> &amp; <a href="https://aarora79.github.io/">aarora79.github.io</a></h3>
+      <p>Read the visual essay on Deutsch, Kapoor &amp; Narayanan, and Terence Tao, plus browse technical explainers, infographics, and <a href="https://aarora79.github.io/k8s-book/">k8s-book</a>.</p>
+    </div>
+    <div class="card gold">
       <h3><a href="https://github.com/aarora79/ai-everyday-life">aarora79/ai-everyday-life</a></h3>
       <p>A weekend-friendly course built for non-coders: researching faster, writing clearly in your own voice, and organizing projects with AI.</p>
     </div>
@@ -549,26 +615,22 @@ a [GRADE] student in [CLASS].
       <h3><a href="https://github.com/aarora79/ai-learning-path">aarora79/ai-learning-path</a></h3>
       <p>A structured 6-week hands-on path for students curious about how Large Language Models, RAG search, local models, and agents work under the hood.</p>
     </div>
-    <div class="card gold">
-      <h3><a href="https://github.com/aarora79/meru">aarora79/meru</a></h3>
-      <p>Run a private open-weight AI assistant on your own Mac, Linux, or Windows computer with Ollama, local file search, and zero cloud tracking.</p>
-    </div>
     <div class="card">
-      <h3><a href="https://aarora79.github.io/">aarora79.github.io</a> &amp; <a href="https://github.com/aarora79/my-ai-assets">my-ai-assets</a></h3>
-      <p>Live explainers, architecture posters, <a href="https://aarora79.github.io/k8s-book/">k8s-book</a>, and the reusable prompt skills behind today's Recipes.</p>
+      <h3><a href="https://github.com/aarora79/meru">aarora79/meru</a> &amp; <a href="https://github.com/aarora79/my-ai-assets">my-ai-assets</a></h3>
+      <p>Run a private open-weight AI assistant offline with Ollama, and grab the full reusable prompt skills behind today's study Recipes.</p>
     </div>
   </div>
-  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Open-source paths<span class="num">13 / 14</span></div>
-  <nav class="nav" aria-label="Slides"><a href="#s12" aria-label="Previous slide">&#8592;</a><a href="#s14" aria-label="Next slide">&#8594;</a></nav>
-  <div class="speaker-note"><b>00:52:</b> Point non-coders to ai-everyday-life and builders/CS-club students to ai-learning-path and meru.</div>
+  <div class="foot"><svg><use href="#logo"/></svg>High School AI Studio &#183; Open-source paths<span class="num">15 / 16</span></div>
+  <nav class="nav" aria-label="Slides"><a href="#s14" aria-label="Previous slide">&#8592;</a><a href="#s16" aria-label="Next slide">&#8594;</a></nav>
+  <div class="speaker-note"><b>00:53 - 00:54:</b> Point curious readers to explainers/on-ai, non-coders to ai-everyday-life, and CS-club builders to ai-learning-path and meru.</div>
 </section></div>
 
-<!-- 14 -->
-<div class="frame" id="s14"><section class="slide cover" aria-label="Weekend challenge and Q&A">
+<!-- 16 -->
+<div class="frame" id="s16"><section class="slide cover" aria-label="Weekend challenge and Q&A">
   <svg class="logo" role="img" aria-label="Interactive Textbook AI Studio logo"><use href="#logo"/></svg>
   <h1>Weekend <span class="accent">Challenge</span></h1>
   <p class="tag">Turn next week's hardest test chapter into one <a href="https://notebooklm.google.com/">NotebookLM</a> podcast and one printable A4 poster.</p>
-  <p class="origin">Bookmark the recipes, downloadable A4 poster PDF, and sample physics simulator at the link on the right. Questions? Ask anything.</p>
+  <p class="origin">Bookmark the recipes, downloadable A4 poster PDF, and Physics, Bio, and Econ labs at the link on the right. Questions? Ask anything.</p>
   <p class="meta"><a href="https://aarora79.github.io/high-school-ai/"><b>aarora79.github.io/high-school-ai</b></a> &#183; <a href="https://github.com/aarora79/high-school-ai">github.com/aarora79/high-school-ai</a> &#183; MIT License</p>
   <div class="qr-card">
     <a href="https://aarora79.github.io/high-school-ai/">
@@ -576,15 +638,15 @@ a [GRADE] student in [CLASS].
       <p><b>aarora79.github.io/high-school-ai</b><br>Recipes, Poster PDF &amp; Slides</p>
     </a>
   </div>
-  <nav class="nav" aria-label="Slides"><a href="#s13" aria-label="Previous slide">&#8592;</a><span aria-hidden="true">&#8594;</span></nav>
-  <div class="speaker-note"><b>00:52 - 00:55 (+ 5m buffer):</b> Leave this slide up during Q&amp;A so everyone can scan or bookmark the hub URL.</div>
+  <nav class="nav" aria-label="Slides"><a href="#s15" aria-label="Previous slide">&#8592;</a><span aria-hidden="true">&#8594;</span></nav>
+  <div class="speaker-note"><b>00:54 - 00:55 (+ 5m buffer):</b> Leave this slide up during Q&amp;A so everyone can scan or bookmark the hub URL.</div>
 </section></div>
 
 </main>
 
 <script>
 (function () {
-  var total = 14;
+  var total = 16;
   var notesBtn = document.getElementById("notesToggleBtn");
 
   function toggleNotes() {
