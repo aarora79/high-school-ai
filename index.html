@@ -13,8 +13,8 @@
     --gold: #E9A82C;
     --gold-dark: #92400E;
     --gold-soft: #FBF1DC;
-    --indigo: #3730A3;
-    --indigo-soft: #E0E7FF;
+    --coral: #E4552F;
+    --coral-soft: #FBE2D8;
     --cream: #FFFDF7;
     --paper: #FFFFFF;
     --tile: #E2DDD2;
@@ -490,7 +490,7 @@
     gap: 12px;
   }
   .card.gold { border-top-color: var(--gold); }
-  .card.indigo { border-top-color: var(--indigo); }
+  .card.coral { border-top-color: var(--coral); }
   .card h3 { font-size: 17.5px; margin-bottom: 6px; }
   .card p { font-size: 14.5px; color: var(--ink-2); }
   .card-tag {
@@ -506,7 +506,7 @@
     margin-bottom: 8px;
   }
   .card.gold .card-tag { background: var(--gold-soft); color: var(--gold-dark); }
-  .card.indigo .card-tag { background: var(--indigo-soft); color: var(--indigo); }
+  .card.coral .card-tag { background: var(--coral-soft); color: #9A2B10; }
 
   .rules-grid {
     display: grid;
@@ -558,8 +558,10 @@
       <a href="#examples">3. Live Examples</a>
       <a href="#toolkit">4. Free Toolkit</a>
       <a href="examples/projectile-motion-explainer.html" class="nav-accent">Physics Demo</a>
-      <a href="handout.html" class="nav-accent">Printable A4 Sheet</a>
+      <a href="handout.html" class="nav-accent">A4 Poster</a>
+      <a href="handout.pdf">Poster PDF</a>
       <a href="slides.html">Slides</a>
+      <a href="slides.pdf">Slides PDF</a>
     </nav>
   </div>
 </header>
@@ -575,7 +577,8 @@
       <div class="hero-actions">
         <a href="#recipes" class="btn btn-gold">Start Lab: Pick Topic &amp; Copy Recipe</a>
         <a href="examples/projectile-motion-explainer.html" class="btn btn-outline-light">Open Sample Physics Explainer</a>
-        <a href="handout.html" class="btn btn-outline-light">One-Page A4 Cheat Sheet</a>
+        <a href="handout.pdf" class="btn btn-outline-light">Download Poster (PDF)</a>
+        <a href="slides.pdf" class="btn btn-outline-light">Slides (PDF)</a>
       </div>
     </div>
     <div class="hero-steps">
@@ -740,14 +743,17 @@
 
       <article class="card gold">
         <div>
-          <span class="card-tag">Built with Recipe 2</span>
-          <h3>One-Page Printable A4 Workshop Sheet</h3>
-          <p>Single-sheet A4 layout packing the three core Recipes, the four-tool free student stack, and the three verification habits onto one crisp printed page.</p>
+          <span class="card-tag">Meru Poster Style</span>
+          <h3>Two-Page Printable A4 Poster &amp; Handout</h3>
+          <p>Meru-styled A4 poster packing the visual study loop diagram, all three Recipes, the four-tool free student stack, and six cognitive guardrails.</p>
         </div>
-        <a href="handout.html" class="btn btn-gold">Open Printable A4 Sheet</a>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <a href="handout.html" class="btn btn-gold">Open HTML Poster</a>
+          <a href="handout.pdf" class="btn btn-soft">Download PDF</a>
+        </div>
       </article>
 
-      <article class="card indigo">
+      <article class="card coral">
         <div>
           <span class="card-tag">Frontier Engineering Demo</span>
           <h3>Orbital Data Centers (3D &amp; A4 Posters)</h3>
@@ -797,7 +803,7 @@
         <a href="#recipes" class="btn btn-soft">Jump to Recipes</a>
       </article>
 
-      <article class="card indigo">
+      <article class="card coral">
         <div>
           <span class="card-tag">Cited Research</span>
           <h3>3. Perplexity Search</h3>
@@ -839,8 +845,10 @@
     <p>
       High School AI Workshop Kit by <a href="https://aarora79.github.io/" target="_blank" rel="noopener">Amit Arora</a> &middot;
       Recipes adapted from <a href="https://github.com/aarora79/my-ai-assets" target="_blank" rel="noopener">my-ai-assets</a> &middot;
-      <a href="slides.html">Presenter Slides</a> &middot;
-      <a href="handout.html">Printable A4 Handout</a> &middot;
+      <a href="slides.html">Slides (HTML)</a> &middot;
+      <a href="slides.pdf">Slides (PDF)</a> &middot;
+      <a href="handout.html">Poster (HTML)</a> &middot;
+      <a href="handout.pdf">Poster (PDF)</a> &middot;
       <a href="https://github.com/aarora79/high-school-ai" target="_blank" rel="noopener">GitHub Repository</a>
     </p>
   </div>
