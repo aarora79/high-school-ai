@@ -2,17 +2,22 @@
 
 <img src="img/logo.png" alt="Interactive Textbook AI Studio Logo" width="88" align="left" style="margin-right:16px;margin-bottom:8px">
 
-A 60-minute hands-on AI workshop and student toolkit for grades 9 through 12 (ages 14 to 18). The session walks through **how to think clearly about AI**, **what shifted across AI in the last 12 months**, and **a 40-minute hands-on studio** where students turn verified class notes into playable HTML simulations, printable A4 exam posters, two-host audio guides, and Socratic practice drills.
+A 60-minute hands-on AI workshop and student toolkit for grades 9 through 12 (ages 14 to 18). Students bring one page of class notes, turn it into a playable HTML simulation with a structured Recipe, catch the AI's mistakes, and explain the idea back with the laptop shut. The session closes with three ideas for thinking about AI. The kit also covers printable A4 exam posters, two-host audio guides, and Socratic practice drills.
 
 **Live Workshop Hub:** [https://aarora79.github.io/high-school-ai/](https://aarora79.github.io/high-school-ai/) · **Logo Assets:** [`img/logo.svg`](img/logo.svg) · [`img/logo.png`](img/logo.png)
 
 <br clear="left">
 
-## Three-Part Session Arc (60 Minutes)
+## Session Arc (60 Minutes)
 
-1. **Part 1 · Where We Are Now & How to Think About AI (Slides 1-4, ~7 min):** Three durable mental models and their companion one-picture visuals from [**On AI: three ideas that are informing my thinking**](https://aarora79.github.io/explainers/on-ai/) (David Deutsch on the infinite frontier of knowledge, Sayash Kapoor and Arvind Narayanan on AI as normal technology gated by real-world verification, and Terence Tao on human and machine intelligence sharing one space).
-2. **Part 2 · Inflection Points in the Last 12 Months & Beyond (Slides 5-6, ~8 min):** Reasoning models solving Olympiad and formal research math (`Lean`), agents doing real software work behind MCP gateways, generative UIs and two-host audio, private open-weight models running offline on a laptop (`Meru` + `Ollama`), scientific AI (`AlphaFold`, `GraphCast`), plus a longer-horizon callout on the gigawatt energy wall and solar-powered orbital data centers.
-3. **Part 3 · What You Can Do as a High Schooler Right Now (Slides 7-17, ~40 min + Q&A):** Playable high school HTML explainers across Physics, Biology, and Economics, a live 45-second speed-build, Feynman Recipe prompt structure, the 60-second "Spot the Two AI Lies" verification game, a 2-round hands-on build lab, and the free four-tool student stack.
+The deck opens with a demo and saves the big-picture talk for the end, after students have built something.
+
+1. **Hook (Slides 1-3, 00:00 to 00:08):** A live build from a topic a student names, then a 60-second game: two polished AI paragraphs, three wrong facts.
+2. **Method (Slides 4-6, 00:08 to 00:15):** The study loop (your notes and a Recipe go in, a tool you can poke comes out, you check it), the Feynman technique worked through one example, and a one-line prompt beside Recipe 1.
+3. **Studio (Slides 7-10, 00:15 to 00:46):** Round 1 build (15 min), a close-the-lid test on paper (3 min), Round 2 check and fix (8 min), and a student demo reel (5 min). Students spend 23 minutes at the keyboard.
+4. **Bigger picture (Slides 11-15, 00:46 to 00:55, then Q&A):** Three ideas from [**On AI: three ideas that are informing my thinking**](https://aarora79.github.io/explainers/on-ai/) (David Deutsch, Sayash Kapoor and Arvind Narayanan, Terence Tao), each tied to what the room just did; two recent changes students can check for themselves (Olympiad math and laptop models); the free four-tool stack; three study habits; and a weekend challenge.
+
+Ask students to bring one page of class notes, and bring blank paper for the close-the-lid test.
 
 ## Live Workshop Kit
 
@@ -22,9 +27,9 @@ Every web asset in this repository is self-contained HTML, CSS, SVG, and vanilla
 
 | Asset | Live Web / Clickable PDF | Repo Source | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Student Companion Hub** | [**Open Hub**](https://aarora79.github.io/high-school-ai/) | [`index.html`](index.html) | Interactive topic picker across grades 9-12 STEM and humanities, auto-filled copy-paste Recipes, built-in Chromebook HTML runner, and free study tool links. |
-| **16:9 Presenter Slide Deck** | [**Live Slides**](https://aarora79.github.io/high-school-ai/slides.html) · [**Clickable PDF**](https://aarora79.github.io/high-school-ai/slides.pdf) | [`slides.html`](slides.html) · [`slides.pdf`](slides.pdf) | 17-slide deck in the Meru colour system (`ArrowRight` / `ArrowLeft`, `N` for speaker notes, 3-part narrative arc with `on-ai` visual companion on Slide 4, and interactive "Spot the Two AI Lies" warmup on Slide 10). |
-| **Two-Page A4 Poster & Handout** | [**Live Poster**](https://aarora79.github.io/high-school-ai/handout.html) · [**Clickable PDF**](https://aarora79.github.io/high-school-ai/handout.pdf) | [`handout.html`](handout.html) · [`handout.pdf`](handout.pdf) | Front-and-back A4 poster in the Meru poster system with embedded fonts, study-loop diagram, all three Recipes, 12-month AI inflection points, and the four-tool free stack. |
+| **Student Companion Hub** | [**Open Hub**](https://aarora79.github.io/high-school-ai/) | [`index.html`](index.html) | Interactive topic picker across grades 9-12 STEM and humanities, a class-notes box that feeds every Recipe, auto-filled copy-paste Recipes, built-in Chromebook HTML runner, and free study tool links. |
+| **16:9 Presenter Slide Deck** | [**Live Slides**](https://aarora79.github.io/high-school-ai/slides.html) · [**Clickable PDF**](https://aarora79.github.io/high-school-ai/slides.pdf) | [`slides.html`](slides.html) · [`slides.pdf`](slides.pdf) | 15-slide deck in the Meru colour system (`ArrowRight` / `ArrowLeft`, `N` for speaker notes, countdown timers on the lab slides, the "three wrong facts" game on Slide 3, the study-loop diagram on Slide 4, and the `on-ai` pictures on Slide 11). Present from the live HTML: the PDF prints the Slide 3 answers. |
+| **Two-Page A4 Poster & Handout** | [**Live Poster**](https://aarora79.github.io/high-school-ai/handout.html) · [**Clickable PDF**](https://aarora79.github.io/high-school-ai/handout.pdf) | [`handout.html`](handout.html) · [`handout.pdf`](handout.pdf) | Front-and-back A4 poster in the Meru poster system with embedded fonts, study-loop diagram, all three Recipes, three ideas and two recent changes in AI, and the four-tool free stack. |
 | **Sample Physics Explainer** | [**Open Physics Lab**](https://aarora79.github.io/high-school-ai/examples/projectile-motion-explainer.html) | [`examples/projectile-motion-explainer.html`](examples/projectile-motion-explainer.html) | Interactive AP Physics Projectile Motion simulator (speed, angle, and gravity sliders, live velocity vectors, air-drag toggle, Top 3 Exam Traps, and quiz). |
 | **Sample Biology Explainer** | [**Open Biology Lab**](https://aarora79.github.io/high-school-ai/examples/enzyme-reaction-explainer.html) | [`examples/enzyme-reaction-explainer.html`](examples/enzyme-reaction-explainer.html) | Interactive Biology Enzyme & Denaturation lab (temperature, pH, and substrate sliders, activation-energy hurdle graph, unfolding active site, and quiz). |
 | **Sample Economics Explainer** | [**Open Economics Lab**](https://aarora79.github.io/high-school-ai/examples/supply-demand-explainer.html) | [`examples/supply-demand-explainer.html`](examples/supply-demand-explainer.html) | Interactive Economics Supply, Demand & Price Ceilings simulator (curve shifts, binding vs. non-binding caps, shortages, deadweight loss, and quiz). |
@@ -52,6 +57,15 @@ Open `index.html` directly in any modern browser, or start a local static server
 
 ```sh
 python3 -m http.server 8000
+```
+
+The PDFs are printed from the HTML with headless Chrome. After you edit an HTML file, re-print its PDF from the repo root:
+
+```sh
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+for f in slides handout flyers/flyer-2027-01-04 flyers/flyer-2027-01-20 flyers/flyer-2027-02-03; do
+  "$CHROME" --headless=new --no-pdf-header-footer --print-to-pdf="$f.pdf" "file://$PWD/$f.html"
+done
 ```
 
 ## License

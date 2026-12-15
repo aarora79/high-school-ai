@@ -148,7 +148,7 @@ tr:last-child td{border-bottom:none}
     <div class="grow">
       <div class="eyebrow">High School AI Studio &#183; grades 9 through 12 &#183; hands-on toolkit</div>
       <h1 style="margin-top:5px">Build your own<br><span class="hl">interactive textbook</span></h1>
-      <p class="sub">Skip passive chatbot text walls. Plug a structured Recipe into Gemini or Claude to turn class notes into playable HTML simulations, one-page printable exam posters, two-host audio podcasts, and Socratic practice drills.</p>
+      <p class="sub">Skip passive chatbot text walls. Paste one page of class notes and a structured Recipe into Gemini (or Claude if you are 18) to get playable HTML simulations, one-page printable exam posters, two-host audio podcasts, and Socratic practice drills.</p>
       <div class="name">
         <svg width="46" height="46" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Textbook AI Studio logo">
           <rect x="2" y="2" width="60" height="60" rx="14" fill="#FFFDF7" stroke="#14181C" stroke-width="2.2"/>
@@ -281,13 +281,15 @@ tr:last-child td{border-bottom:none}
       <div class="q"><div class="k">5 &#183; Traps</div><div class="a">Top 3 exam traps + 3-Q hidden-answer quiz.</div></div>
     </div>
     <pre>Build a single self-contained HTML page (embedded CSS, SVG, and JS) teaching <span class="p">[TOPIC]</span> to a <span class="p">[GRADE]</span>-grade student in <span class="p">[CLASS]</span>.
+<span class="s">Source of truth:</span> my class notes at the bottom. Use my teacher's terms and symbols; flag gaps in a "Check this with your teacher" box.
 1. <span class="s">Plain-English Hook:</span> Open with 2 clear sentences naming what <span class="p">[TOPIC]</span> is and why it matters. Skip history preambles.
 2. <span class="s">No Jargon Before Definition:</span> Define every technical term in 6 plain words or fewer the first time it appears.
 3. <span class="s">Interactive Visual Model:</span> Build a diagram or simulation with 2 to 3 sliders or toggles updating live. Label all units.
 4. <span class="s">Concrete Numbers Before Formulas:</span> Walk one worked example with real numbers (or a real historical case) BEFORE general rules.
 5. <span class="s">Where It Breaks &amp; Top 3 Exam Traps:</span> Add a callout box explaining the 3 mistakes students make most often on tests.
 6. <span class="s">Self-Check Quiz &amp; Glossary:</span> End with 3 multiple-choice questions (hide explanations until clicked) + a 2-column Glossary.
-<span class="c">Style rules: clean light background, crisp typography, zero external CDN libraries so the saved .html works offline.</span></pre>
+<span class="c">Style rules: clean light background, crisp typography, zero external CDN libraries so the saved .html works offline.</span>
+<span class="p">MY CLASS NOTES: [paste one page of class notes, a study guide, or a textbook section]</span></pre>
   </div>
 
   <div class="card">
@@ -320,22 +322,22 @@ tr:last-child td{border-bottom:none}
       <div class="f"><b>5. Save .html</b>Keep or share offline.</div>
     </div>
     <pre><span class="c"># Paste this Round 2 follow-up prompt right after Draft 1 renders:</span>
-"Audit the <span class="p">[TOPIC]</span> study page you built above against standard high school <span class="p">[CLASS]</span> curriculum:
+"Audit the <span class="p">[TOPIC]</span> study page you built above against the class notes I gave you (and standard <span class="p">[CLASS]</span> curriculum where they are silent):
  1. Check every equation, unit, date, and diagram label for subtle errors or oversimplifications, and list what you caught.
  2. Fix any overlapping SVG text or hard-to-read labels.
  3. Add one harder exam-level challenge question at the bottom with a step-by-step hint toggle."</pre>
   </div>
 
   <div class="card">
-    <h2><span class="chip">07</span>Last 12 months in AI &amp; how to think about it<span class="tail">inflection points + beyond the horizon</span></h2>
+    <h2><span class="chip">07</span>Three ideas and two changes worth knowing<span class="tail">the bigger picture</span></h2>
     <div class="gates">
-      <div class="gate"><div class="g">01 &#183; Math</div><div class="h">Proofs &amp; Lean</div><div class="t">Solves Olympiad math &amp; verifies steps in Python/Lean.</div></div>
-      <div class="gate"><div class="g">02 &#183; Agents</div><div class="h">Real Work</div><div class="t">Edits code, runs tests &amp; uses MCP security gateways.</div></div>
-      <div class="gate"><div class="g">03 &#183; UI</div><div class="h">Generative UI</div><div class="t">Compiles live HTML sims, A4 posters &amp; bus podcasts.</div></div>
-      <div class="gate"><div class="g">04 &#183; Local</div><div class="h">Laptop AI</div><div class="t">Open-weight models run offline via Ollama &amp; Meru.</div></div>
-      <div class="gate"><div class="g">05 &#183; Bio</div><div class="h">Science AI</div><div class="t">Folds 200M+ 3D proteins &amp; forecasts storms in 60s.</div></div>
+      <div class="gate"><div class="g">01 &#183; Deutsch</div><div class="h">Questions never end</div><div class="t">Solving one problem uncovers the next one.</div></div>
+      <div class="gate"><div class="g">02 &#183; Normal Tech</div><div class="h">The check sets the limit</div><div class="t">Many tasks wait on a real-world check.</div></div>
+      <div class="gate"><div class="g">03 &#183; Tao</div><div class="h">One shared space</div><div class="t">Ask what you and a model can build together.</div></div>
+      <div class="gate"><div class="g">04 &#183; Math</div><div class="h">Contest math</div><div class="t">2025: AI solved 5 of 6 Olympiad problems. 2026: companies claimed all 6.</div></div>
+      <div class="gate"><div class="g">05 &#183; Local</div><div class="h">Laptop AI</div><div class="t">Open-weight models (free to download) run offline with Ollama.</div></div>
     </div>
-    <p class="fine" style="margin-top:4px"><b>Mental models (<a href="https://aarora79.github.io/explainers/on-ai/">explainers/on-ai</a>):</b> Knowledge is infinite (Deutsch), verification sets the limit (Kapoor &amp; Narayanan), and human + model share one space (Tao). <b>Beyond the immediate:</b> solar-powered orbital data centers (<code>Q = &epsilon;&sigma;AT<sup>4</sup></code>) tackling Earth's gigawatt energy wall.</p>
+    <p class="fine" style="margin-top:4px"><b>Ideas 01 to 03</b> come from <a href="https://aarora79.github.io/explainers/on-ai/">explainers/on-ai</a>: David Deutsch, Sayash Kapoor &amp; Arvind Narayanan, and Terence Tao. <b>Check 04 yourself:</b> the 2026 scores are what the companies said about their own models. The official Olympiad results would settle it.</p>
   </div>
 
   <div class="warn">

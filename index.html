@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Student companion hub for the High School AI Workshop (Grades 9-12): copy-paste learning recipes, interactive topic customizer, offline HTML runner, and free AI study tools.">
+<meta name="description" content="Student companion hub for the High School AI Workshop (Grades 9-12): copy-paste learning recipes built on your own class notes, interactive topic customizer, offline HTML runner, and free AI study tools.">
 <title>Build Your Own Interactive Textbook | High School AI Studio</title>
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="icon" type="image/png" href="img/logo.png">
@@ -296,7 +296,7 @@
     display: grid;
     grid-template-columns: 2fr 0.8fr 1.2fr;
     gap: 14px;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
   }
   .field label {
     display: block;
@@ -314,6 +314,25 @@
     border-radius: 9px;
     background: #fff;
     color: var(--ink);
+  }
+  .notes-field { margin-bottom: 24px; }
+  .label-hint { font-weight: 500; color: var(--ink-3); margin-left: 6px; }
+  .field textarea {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.45;
+    padding: 10px 12px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+    resize: vertical;
+  }
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(14, 124, 123, 0.14);
   }
   .field input:focus, .field select:focus {
     outline: none;
@@ -577,10 +596,10 @@
       <span class="kicker">60-Minute Hands-On Workshop</span>
       <h1>Build Your Own <span>Interactive Textbook</span> with AI</h1>
       <p class="lead">
-        Skip passive text walls. Plug a structured Recipe into Gemini or Claude to turn your hardest chapter this week into a playable simulation, a one-page printable exam poster, or a no-spoilers Socratic quiz.
+        Skip passive text walls. Paste one page of your class notes and a structured Recipe into Gemini or ChatGPT to turn your hardest chapter this week into a playable simulation, a one-page printable exam poster, or a no-spoilers Socratic quiz.
       </p>
       <div class="hero-actions">
-        <a href="#recipes" class="btn btn-gold">Start Lab: Pick Topic &amp; Copy Recipe</a>
+        <a href="#recipes" class="btn btn-gold">Start Lab: Topic, Notes &amp; Recipe</a>
         <a href="examples/projectile-motion-explainer.html" class="btn btn-outline-light">Open Sample Physics Explainer</a>
         <a href="handout.pdf" class="btn btn-outline-light">Download Poster (PDF)</a>
         <a href="slides.pdf" class="btn btn-outline-light">Slides (PDF)</a>
@@ -591,15 +610,15 @@
       <ol class="step-list">
         <li>
           <span class="step-num">1</span>
-          <div><strong>Pick a real exam topic:</strong> Click a starter subject below or type a unit from a test you have next week.</div>
+          <div><strong>Pick a real exam topic and paste your notes:</strong> Click a starter subject below or type a unit from a test you have next week, then paste one page of class notes.</div>
         </li>
         <li>
           <span class="step-num">2</span>
-          <div><strong>Run Recipe 1:</strong> Copy the auto-filled prompt into Gemini Canvas or Claude Artifacts (or paste the code into the HTML Runner below).</div>
+          <div><strong>Run Recipe 1:</strong> Copy the auto-filled prompt into Gemini Canvas or ChatGPT (Claude Artifacts if you are 18+), or paste the code into the HTML Runner below.</div>
         </li>
         <li>
           <span class="step-num">3</span>
-          <div><strong>Audit &amp; fix one flaw:</strong> Check formulas and dates against class notes, then send the Round 2 Critique Prompt to fix weak spots.</div>
+          <div><strong>Close the lid, then fix one flaw:</strong> Explain the idea on paper with your laptop shut, check formulas and dates against your notes, then send the Round 2 Audit Prompt.</div>
         </li>
       </ol>
     </div>
@@ -611,8 +630,8 @@
   <section id="recipes" class="block">
     <div class="section-head">
       <span class="sub-label">Hands-On Studio</span>
-      <h2>Step 1 &amp; 2: Customize Your Topic and Copy a Recipe</h2>
-      <p>Click any starter chip to pre-fill a topic, or type your own subject, grade, and course name. Every Recipe updates as you type.</p>
+      <h2>Steps 1 &amp; 2: Pick Your Topic, Paste Your Notes, Copy a Recipe</h2>
+      <p>Click any starter chip to pre-fill a topic, or type your own subject, grade, and course name. Then paste one page of class notes so the AI builds from your teacher's terms. Every Recipe updates as you type.</p>
     </div>
 
     <div class="studio-panel">
@@ -664,6 +683,11 @@
         </div>
       </div>
 
+      <div class="field notes-field">
+        <label for="notesInput">Your Class Notes <span class="label-hint">one page from your teacher's slides, study guide, or textbook. Notes stay in your browser until you copy the Recipe.</span></label>
+        <textarea id="notesInput" rows="5" placeholder="Paste or type your notes here. Example: Projectile motion: horizontal velocity stays constant, vertical velocity changes by 9.8 m/s every second, range R = v^2 sin(2*theta) / g ..."></textarea>
+      </div>
+
       <span class="sub-label">Choose Your Recipe</span>
       <div class="recipe-tabs" role="tablist">
         <button type="button" class="recipe-tab active" data-recipe="explainer" role="tab" aria-selected="true">
@@ -688,8 +712,8 @@
         <div class="launch-links">
           <span>Paste into:</span>
           <a href="https://gemini.google.com/" target="_blank" rel="noopener">Google Gemini</a>
-          <a href="https://claude.ai/" target="_blank" rel="noopener">Claude (18+)</a>
           <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+          <a href="https://claude.ai/" target="_blank" rel="noopener">Claude (18+)</a>
         </div>
       </div>
 
@@ -698,7 +722,7 @@
       <div class="audit-bar">
         <div>
           <h3>Round 2 Step: Never Trust Draft 1</h3>
-          <p>Spot a fuzzy diagram label, missing unit, or oversimplified claim? Copy this follow-up audit prompt to force the AI to verify and upgrade its work.</p>
+          <p>Spot a fuzzy diagram label, missing unit, or a claim that disagrees with your notes? Copy this follow-up audit prompt so the AI checks its work against the notes you pasted.</p>
         </div>
         <button type="button" id="copyAuditBtn" class="btn btn-gold">Copy Round 2 Audit Prompt</button>
       </div>
@@ -800,8 +824,8 @@
       <article class="card gold">
         <div>
           <span class="card-tag">Visual Building</span>
-          <h3>2. Gemini Canvas &amp; Claude Artifacts</h3>
-          <p>Paste Recipes 1 and 2 here to render interactive sliders, SVG diagrams, and print-ready A4 posters right next to the chat window.</p>
+          <h3>2. Gemini Canvas</h3>
+          <p>Paste Recipes 1 and 2 here to render interactive sliders, SVG diagrams, and print-ready A4 posters right next to the chat window. Claude Artifacts does the same job if you are 18 or older.</p>
         </div>
         <a href="#recipes" class="btn btn-soft">Jump to Recipes</a>
       </article>
@@ -831,8 +855,8 @@
         <p>After playing with an AI explainer, shut your laptop and sketch the idea from memory on blank paper. If you freeze halfway, you have not learned it yet.</p>
       </div>
       <div class="rule-box">
-        <h3>Habit 2: Ground AI in Class Sources</h3>
-        <p>Paste your teacher's study guide or upload class notes into NotebookLM so equations, historical terms, and grading rubrics match your actual course.</p>
+        <h3>Habit 2: Start From Your Notes</h3>
+        <p>Paste your teacher's study guide into the notes box above, or upload class notes into NotebookLM, so equations, historical terms, and grading rubrics match your actual course.</p>
       </div>
       <div class="rule-box">
         <h3>Habit 3: Quiz Before Spoilers</h3>
@@ -862,12 +886,26 @@
   var topicEl = document.getElementById("topicInput");
   var gradeEl = document.getElementById("gradeInput");
   var courseEl = document.getElementById("courseInput");
+  var notesEl = document.getElementById("notesInput");
   var outputEl = document.getElementById("promptOutput");
   var copyBtn = document.getElementById("copyRecipeBtn");
   var auditBtn = document.getElementById("copyAuditBtn");
   var activeRecipe = "explainer";
 
-  function buildRecipe(kind, topic, grade, course) {
+  /* Every Recipe ends with the student's own notes, so the AI builds from the course
+     the student is taking instead of from its general knowledge. */
+  function notesBlock(notes) {
+    var n = (notes || "").trim();
+    return [
+      "",
+      "MY CLASS NOTES:",
+      n || "[Paste one page of your class notes, study guide, or textbook section here before you send this.]"
+    ];
+  }
+
+  var NOTES_RULE = "Treat my class notes at the bottom as the source of truth: use my teacher's terms, symbols, and examples. Where my notes are silent, or you think they contain a mistake, say so in a short \"Check this with your teacher\" box instead of guessing.";
+
+  function buildRecipe(kind, topic, grade, course, notes) {
     var t = (topic || "your topic").trim();
     var g = (grade || "10th").trim();
     var c = (course || "high school class").trim();
@@ -876,6 +914,8 @@
       return [
         "Create a single self-contained HTML page formatted as a print-ready one-page A4 study poster (210mm x 297mm portrait, fits on 1 printed sheet with zero overflow) for " + t + " in " + g + "-grade " + c + ".",
         "",
+        NOTES_RULE,
+        "",
         "Include four clean visual panels:",
         "- Panel 1 (Core Mechanism + SVG Diagram): A labeled vector diagram showing how " + t + " works at a glance. Define every new term in 6 plain words or fewer.",
         "- Panel 2 (Step-by-Step Worked Example): One concrete example solved step by step with plain-English reasons next to each step.",
@@ -883,7 +923,7 @@
         "- Panel 4 (Top 3 Test Traps): The 3 mistakes students make most often on exams and the quick sanity check to catch each one.",
         "",
         "Style rules: high-contrast light theme readable on standard printer paper, compact margins, zero external dependencies, and @page { size: A4 portrait; margin: 0; }."
-      ].join("\n");
+      ].concat(notesBlock(notes)).join("\n");
     }
 
     if (kind === "socratic") {
@@ -895,12 +935,15 @@
         "2. Start by asking me one short diagnostic question on " + t + " to see what I already know.",
         "3. Wait for my response after every single question.",
         "4. When I get stuck or make an error, name the exact step where my reasoning went off track, give one short concrete hint, and let me try again.",
-        "5. After I solve 3 practice problems on my own, list which parts of " + t + " I mastered and which part I should review next."
-      ].join("\n");
+        "5. After I solve 3 practice problems on my own, list which parts of " + t + " I mastered and which part I should review next.",
+        "6. Draw your questions from my class notes below, and use my teacher's terms and symbols."
+      ].concat(notesBlock(notes)).join("\n");
     }
 
     return [
       "Build a single self-contained HTML page (with embedded CSS, SVG, and JavaScript) that teaches " + t + " to a " + g + "-grade student taking " + c + ".",
+      "",
+      NOTES_RULE,
       "",
       "Follow this exact teaching contract:",
       "1. Plain-English Hook: Open with two clear sentences naming what " + t + " is and why it matters in real life. Skip history preambles.",
@@ -911,22 +954,22 @@
       "6. Self-Check Quiz & Glossary: End with 3 interactive multiple-choice questions that keep the explanation hidden until I click an answer, plus a compact two-column Glossary.",
       "",
       "Style rules: clean light background, crisp typography, and zero external CDN libraries so the saved .html file works offline in any browser."
-    ].join("\n");
+    ].concat(notesBlock(notes)).join("\n");
   }
 
   function buildAuditPrompt(topic, course) {
     var t = (topic || "this topic").trim();
     var c = (course || "my class").trim();
     return [
-      "Audit the " + t + " study artifact you built above against standard high school " + c + " curriculum:",
-      "1. Check every equation, unit, date, and diagram label for subtle errors or oversimplifications, and list anything you caught.",
+      "Audit the " + t + " study artifact you built above against the class notes I gave you. Where my notes are silent, use the standard high school " + c + " curriculum:",
+      "1. Check every equation, unit, date, and diagram label for subtle errors or oversimplifications. List each one you caught, and mark any place where the artifact disagrees with my notes.",
       "2. Fix any overlapping labels or hard-to-read visuals in the HTML.",
       "3. Add one slightly harder exam-level challenge question at the bottom with a step-by-step hint toggle."
     ].join("\n");
   }
 
   function renderPrompt() {
-    outputEl.textContent = buildRecipe(activeRecipe, topicEl.value, gradeEl.value, courseEl.value);
+    outputEl.textContent = buildRecipe(activeRecipe, topicEl.value, gradeEl.value, courseEl.value, notesEl.value);
   }
 
   function copyText(text, btn, defaultLabel) {
@@ -958,7 +1001,7 @@
     });
   });
 
-  [topicEl, gradeEl, courseEl].forEach(function (el) {
+  [topicEl, gradeEl, courseEl, notesEl].forEach(function (el) {
     el.addEventListener("input", renderPrompt);
     el.addEventListener("change", renderPrompt);
   });
