@@ -485,6 +485,15 @@
     flex-wrap: wrap;
     gap: 8px;
   }
+  .sandbox-status {
+    margin: 0;
+    min-height: 1.3em;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--teal-dark);
+  }
+  .sandbox-status.error { color: #9A2B10; }
+  #htmlInput.drop-target { outline: 3px dashed var(--gold); outline-offset: -6px; }
   iframe.preview-frame {
     width: 100%;
     min-height: 390px;
@@ -733,18 +742,21 @@
     <div class="section-head">
       <span class="sub-label">Chromebook &amp; Offline Fallback</span>
       <h2>Live HTML Runner: Paste Code &amp; Play Right Here</h2>
-      <p>If your AI tool outputs raw HTML text without a live preview pane, paste the code on the left and click <strong>Run HTML Live</strong>. You can also save it as an offline <code>.html</code> file.</p>
+      <p>If your AI tool outputs raw HTML text without a live preview pane, paste the code on the left and click <strong>Run HTML Live</strong>, or click <strong>Upload .html File</strong> to open a page saved on your computer. You can also save your code as an offline <code>.html</code> file.</p>
     </div>
 
     <div class="sandbox-grid">
       <div class="sandbox-card">
         <div class="sandbox-actions">
           <button type="button" id="runHtmlBtn" class="btn btn-teal">Run HTML Live</button>
+          <button type="button" id="uploadHtmlBtn" class="btn btn-gold">Upload .html File</button>
+          <input type="file" id="htmlFileInput" accept=".html,.htm,text/html" hidden>
           <button type="button" id="loadDemoHtmlBtn" class="btn btn-soft">Load Mini Parabola Demo</button>
           <button type="button" id="downloadHtmlBtn" class="btn btn-soft">Download .html File</button>
           <button type="button" id="clearHtmlBtn" class="btn btn-soft">Clear</button>
         </div>
-        <textarea id="htmlInput" aria-label="Paste generated HTML code here" placeholder="Paste the <!DOCTYPE html>... code from your AI tool here, then click Run HTML Live."></textarea>
+        <p id="sandboxStatus" class="sandbox-status" role="status" aria-live="polite"></p>
+        <textarea id="htmlInput" aria-label="Paste generated HTML code here" placeholder="Paste the <!DOCTYPE html>... code from your AI tool here, then click Run HTML Live. Or click Upload .html File, or drop a saved .html file on this box."></textarea>
       </div>
       <div class="sandbox-card">
         <span class="sub-label" style="margin-bottom:0">Sandboxed Live Preview</span>
@@ -1078,11 +1090,76 @@
   });
   document.getElementById("loadDemoHtmlBtn").addEventListener("click", function () {
     htmlInput.value = miniDemo;
+    setSandboxStatus("");
     renderSandbox(miniDemo);
   });
   document.getElementById("clearHtmlBtn").addEventListener("click", function () {
     htmlInput.value = "";
+    setSandboxStatus("");
     renderSandbox("");
+  });
+
+  /* Upload a saved .html file from this computer. The file is read in the browser
+     and shown in the sandboxed preview; nothing is sent anywhere. */
+  var fileInput = document.getElementById("htmlFileInput");
+  var statusEl = document.getElementById("sandboxStatus");
+  var MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
+  function setSandboxStatus(text, isError) {
+    statusEl.textContent = text;
+    statusEl.classList.toggle("error", !!isError);
+  }
+
+  function loadHtmlFile(file) {
+    if (!file) return;
+    if (!/\.html?$/i.test(file.name) && file.type !== "text/html") {
+      setSandboxStatus("\"" + file.name + "\" is not an .html file. Pick a file that ends in .html.", true);
+      return;
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setSandboxStatus("\"" + file.name + "\" is larger than 5 MB, which is too big to preview here.", true);
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      htmlInput.value = String(reader.result);
+      renderSandbox(htmlInput.value);
+      setSandboxStatus("Showing " + file.name + ". Images or styles kept in separate files will not load; single-file pages work best.");
+    };
+    reader.onerror = function () {
+      setSandboxStatus("Could not read \"" + file.name + "\". Try again, or paste the code instead.", true);
+    };
+    reader.readAsText(file);
+  }
+
+  document.getElementById("uploadHtmlBtn").addEventListener("click", function () {
+    fileInput.click();
+  });
+  fileInput.addEventListener("change", function () {
+    loadHtmlFile(fileInput.files && fileInput.files[0]);
+    fileInput.value = "";
+  });
+
+  /* The same thing by drag and drop onto the code box. */
+  ["dragenter", "dragover"].forEach(function (evt) {
+    htmlInput.addEventListener(evt, function (e) {
+      if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], "Files") !== -1) {
+        e.preventDefault();
+        htmlInput.classList.add("drop-target");
+      }
+    });
+  });
+  ["dragleave", "drop"].forEach(function (evt) {
+    htmlInput.addEventListener(evt, function () {
+      htmlInput.classList.remove("drop-target");
+    });
+  });
+  htmlInput.addEventListener("drop", function (e) {
+    var files = e.dataTransfer && e.dataTransfer.files;
+    if (files && files.length) {
+      e.preventDefault();
+      loadHtmlFile(files[0]);
+    }
   });
   document.getElementById("downloadHtmlBtn").addEventListener("click", function () {
     var clean = stripFences(htmlInput.value || miniDemo);
