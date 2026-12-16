@@ -387,10 +387,10 @@
   <section>
     <h2>1. How Two Independent Motions Build One Curve</h2>
     <p>
-      A <strong>trajectory</strong> (the curved flight path through space) looks complicated until you split the launch <strong>velocity vector</strong> (speed paired with an exact direction) into two perpendicular pieces: a horizontal speed <code>v_x</code> and a vertical speed <code>v_y</code>.
+      A <strong>trajectory</strong> (the curved flight path through space) looks complicated until you split the launch <strong>velocity vector</strong> (speed paired with an exact direction) into two perpendicular pieces: a horizontal speed <code>v<sub>x</sub></code> and a vertical speed <code>v<sub>y</sub></code>.
     </p>
     <p>
-      Without <strong>air drag</strong> (wind resistance pushing against motion), nothing pushes the ball forward or backward after launch, so <code>v_x</code> stays constant from start to landing. Meanwhile, <strong>gravitational acceleration</strong> (rate gravity changes vertical speed, <code>g = 9.81 m/s^2</code> on Earth) subtracts <code>9.81 m/s</code> from <code>v_y</code> every single second.
+      Without <strong>air drag</strong> (wind resistance pushing against motion), nothing pushes the ball forward or backward after launch, so <code>v<sub>x</sub></code> stays constant from start to landing. Meanwhile, <strong>gravitational acceleration</strong> (rate gravity changes vertical speed, <code>g = 9.81 m/s&sup2;</code> on Earth) subtracts <code>9.81 m/s</code> from <code>v<sub>y</sub></code> every single second.
     </p>
   </section>
 
@@ -403,7 +403,7 @@
     <div class="sim-box">
       <div class="controls-grid">
         <div class="ctrl">
-          <label for="speedRange">Launch Speed (v0) <span class="val" id="speedVal">25 m/s</span></label>
+          <label for="speedRange"><span>Launch Speed (v<sub>0</sub>)</span> <span class="val" id="speedVal">25 m/s</span></label>
           <input id="speedRange" type="range" min="10" max="45" step="1" value="25">
         </div>
         <div class="ctrl">
@@ -428,8 +428,8 @@
         <div class="legend">
           <span><i class="dot" style="background:#0E7C7B"></i>Vacuum Parabola</span>
           <span><i class="dot" style="background:#C2410C"></i>With Air Drag</span>
-          <span><i class="dot" style="background:#16A34A"></i>v_x (constant)</span>
-          <span><i class="dot" style="background:#E9A82C"></i>v_y (changes)</span>
+          <span><i class="dot" style="background:#16A34A"></i>v<sub>x</sub> (constant)</span>
+          <span><i class="dot" style="background:#E9A82C"></i>v<sub>y</sub> (changes)</span>
         </div>
       </div>
 
@@ -459,7 +459,7 @@
   <section>
     <h2>3. Worked Example With Real Numbers First</h2>
     <p>
-      Before touching general formulas, trace one soccer kick off flat grass at <strong>20 m/s</strong> angled <strong>30&deg;</strong> above the ground on Earth (<code>g = 9.81 m/s^2</code>). Recall that <code>cos(30&deg;) = 0.866</code> and <code>sin(30&deg;) = 0.500</code>.
+      Before touching general formulas, trace one soccer kick off flat grass at <strong>20 m/s</strong> angled <strong>30&deg;</strong> above the ground on Earth (<code>g = 9.81 m/s&sup2;</code>). Recall that <code>cos(30&deg;) = 0.866</code> and <code>sin(30&deg;) = 0.500</code>.
     </p>
     <div class="worked-card">
       <table class="step-table">
@@ -473,27 +473,27 @@
         <tbody>
           <tr>
             <td><strong>1. Split launch speed</strong></td>
-            <td class="mono">v_x = 20 * 0.866 = 17.32 m/s<br>v_y0 = 20 * 0.500 = 10.00 m/s</td>
+            <td class="mono">v<sub>x</sub> = 20 &times; 0.866 = 17.32 m/s<br>v<sub>y0</sub> = 20 &times; 0.500 = 10.00 m/s</td>
             <td>The ball starts moving forward at 17.32 m/s and upward at 10.00 m/s at the same time.</td>
           </tr>
           <tr>
             <td><strong>2. Time to reach peak</strong></td>
-            <td class="mono">t_up = 10.00 / 9.81 = 1.02 s</td>
-            <td>Gravity removes 9.81 m/s of upward speed per second until <code>v_y</code> hits 0 m/s at the top.</td>
+            <td class="mono">t<sub>up</sub> = 10.00 / 9.81 = 1.02 s</td>
+            <td>Gravity removes 9.81 m/s of upward speed per second until <code>v<sub>y</sub></code> hits 0 m/s at the top.</td>
           </tr>
           <tr>
             <td><strong>3. Peak height</strong></td>
-            <td class="mono">h_max = (10.00 / 2) * 1.02 = 5.10 m</td>
+            <td class="mono">h<sub>max</sub> = (10.00 / 2) &times; 1.02 = 5.10 m</td>
             <td>Average upward speed during the climb is halfway between 10 m/s and 0 m/s (5.00 m/s).</td>
           </tr>
           <tr>
             <td><strong>4. Total hang time</strong></td>
-            <td class="mono">t_total = 2 * 1.02 = 2.04 s</td>
+            <td class="mono">t<sub>total</sub> = 2 &times; 1.02 = 2.04 s</td>
             <td>On level ground without air drag, falling back down takes the exact same 1.02 s as climbing up.</td>
           </tr>
           <tr>
             <td><strong>5. Horizontal distance</strong></td>
-            <td class="mono">Range = 17.32 m/s * 2.04 s = 35.3 m</td>
+            <td class="mono">Range = 17.32 m/s &times; 2.04 s = 35.3 m</td>
             <td>Forward speed never changed, so distance is steady horizontal speed times total hang time.</td>
           </tr>
         </tbody>
@@ -515,17 +515,17 @@
         <tbody>
           <tr>
             <td><strong>Velocity Components</strong></td>
-            <td class="mono">v_x = v0 * cos(theta), &nbsp; v_y(t) = v0 * sin(theta) - g * t</td>
+            <td class="mono">v<sub>x</sub> = v<sub>0</sub> &times; cos(&theta;), &nbsp; v<sub>y</sub>(t) = v<sub>0</sub> &times; sin(&theta;) - g &times; t</td>
             <td>Any launch height, zero air drag.</td>
           </tr>
           <tr>
             <td><strong>Position at Time t</strong></td>
-            <td class="mono">x(t) = v_x * t, &nbsp; y(t) = y0 + v_y0 * t - 0.5 * g * t^2</td>
+            <td class="mono">x(t) = v<sub>x</sub> &times; t, &nbsp; y(t) = y<sub>0</sub> + v<sub>y0</sub> &times; t - 0.5 &times; g &times; t<sup>2</sup></td>
             <td>Any launch height, zero air drag (master equation for cliff problems).</td>
           </tr>
           <tr>
             <td><strong>Level-Ground Range</strong></td>
-            <td class="mono">R = (v0^2 * sin(2 * theta)) / g</td>
+            <td class="mono">R = (v<sub>0</sub><sup>2</sup> &times; sin(2&theta;)) / g</td>
             <td><strong>Level ground only</strong> (landing height equals launch height, zero drag).</td>
           </tr>
         </tbody>
@@ -538,15 +538,15 @@
     <div class="trap-list">
       <div class="trap-item">
         <strong>Trap 1: Writing "total velocity = 0 m/s at the highest point"</strong>
-        <p>Only the vertical part <code>v_y</code> hits zero at the peak. The ball still flies forward at <code>v_x</code>! If total velocity were zero at the peak, the ball would stop dead in midair and drop straight down like an elevator.</p>
+        <p>Only the vertical part <code>v<sub>y</sub></code> hits zero at the peak. The ball still flies forward at <code>v<sub>x</sub></code>! If total velocity were zero at the peak, the ball would stop dead in midair and drop straight down like an elevator.</p>
       </div>
       <div class="trap-item">
         <strong>Trap 2: Using the 45&deg; max-range shortcut off a cliff or in heavy air drag</strong>
-        <p>The formula <code>R = (v0^2 * sin(2*theta)) / g</code> assumes flat ground and a vacuum. When launching off a cliff, angles below 45&deg; carry farther; with real air drag (toggle the orange curve above!), high arcs stay in the wind too long, shifting best range down to 35&deg;-40&deg;.</p>
+        <p>The formula <code>R = (v<sub>0</sub><sup>2</sup> &times; sin(2&theta;)) / g</code> assumes flat ground and a vacuum. When launching off a cliff, angles below 45&deg; carry farther; with real air drag (toggle the orange curve above!), high arcs stay in the wind too long, shifting best range down to 35&deg;-40&deg;.</p>
       </div>
       <div class="trap-item">
         <strong>Trap 3: Thinking a fast horizontal shot stays in the air longer than a dropped ball</strong>
-        <p>Horizontal speed <code>v_x</code> has zero effect on vertical gravity pull. A bullet fired dead-level and a bullet dropped from the same height hit a flat floor at the exact same instant.</p>
+        <p>Horizontal speed <code>v<sub>x</sub></code> has zero effect on vertical gravity pull. A bullet fired dead-level and a bullet dropped from the same height hit a flat floor at the exact same instant.</p>
       </div>
     </div>
   </section>
@@ -558,11 +558,11 @@
         <div class="quiz-q">1. At the exact peak of a soccer ball's arc (ignoring air drag), what are its velocity and acceleration?</div>
         <div class="quiz-opts">
           <button type="button" class="quiz-opt" data-idx="0">A. Velocity is 0 m/s, and acceleration is 0 m/s&sup2;.</button>
-          <button type="button" class="quiz-opt" data-idx="1">B. Velocity points purely horizontally (v_x), and acceleration is 9.81 m/s&sup2; downward.</button>
-          <button type="button" class="quiz-opt" data-idx="2">C. Velocity points purely horizontally (v_x), and acceleration is 0 m/s&sup2;.</button>
+          <button type="button" class="quiz-opt" data-idx="1">B. Velocity points purely horizontally (v<sub>x</sub>), and acceleration is 9.81 m/s&sup2; downward.</button>
+          <button type="button" class="quiz-opt" data-idx="2">C. Velocity points purely horizontally (v<sub>x</sub>), and acceleration is 0 m/s&sup2;.</button>
         </div>
         <div class="quiz-feedback">
-          <strong>Why B is right:</strong> Gravity never turns off at the top! Downward acceleration stays 9.81 m/s&sup2; the entire flight, which is what bends the ball back toward the grass while horizontal speed <code>v_x</code> continues forward.
+          <strong>Why B is right:</strong> Gravity never turns off at the top! Downward acceleration stays 9.81 m/s&sup2; the entire flight, which is what bends the ball back toward the grass while horizontal speed <code>v<sub>x</sub></code> continues forward.
         </div>
       </div>
 
@@ -586,7 +586,7 @@
           <button type="button" class="quiz-opt" data-idx="2">C. Marble A hits first because it launched faster.</button>
         </div>
         <div class="quiz-feedback">
-          <strong>Why A is right:</strong> Both marbles start with initial vertical speed <code>v_y0 = 0 m/s</code> and fall the same 1.2 m under <code>g = 9.81 m/s^2</code>. Horizontal motion does not slow down vertical fall.
+          <strong>Why A is right:</strong> Both marbles start with initial vertical speed <code>v<sub>y0</sub> = 0 m/s</code> and fall the same 1.2 m under <code>g = 9.81 m/s&sup2;</code>. Horizontal motion does not slow down vertical fall.
         </div>
       </div>
     </div>
@@ -604,7 +604,7 @@
         </thead>
         <tbody>
           <tr><td><strong>Air drag</strong></td><td>Wind resistance pushing against motion.</td></tr>
-          <tr><td><strong>Gravitational acceleration</strong></td><td>Rate gravity changes vertical speed (<code>9.81 m/s^2</code> near Earth's surface).</td></tr>
+          <tr><td><strong>Gravitational acceleration</strong></td><td>Rate gravity changes vertical speed (<code>9.81 m/s&sup2;</code> near Earth's surface).</td></tr>
           <tr><td><strong>Projectile</strong></td><td>An object coasting under gravity alone.</td></tr>
           <tr><td><strong>Trajectory</strong></td><td>The curved flight path through space.</td></tr>
           <tr><td><strong>Velocity vector</strong></td><td>Speed paired with an exact direction.</td></tr>
@@ -781,7 +781,7 @@
     ctx.arc(apexX, apexY, 4.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.font = "bold 12px system-ui, sans-serif";
-    ctx.fillText("Peak (" + hMax.toFixed(1) + " m, v_y = 0)", Math.min(apexX + 8, W - 180), Math.max(18, apexY - 8));
+    ctx.fillText("Peak (" + hMax.toFixed(1) + " m, vertical speed = 0)", Math.min(apexX + 8, W - 180), Math.max(18, apexY - 8));
 
     /* Moving ball & velocity component vectors */
     var tNow = (typeof tBall === "number") ? Math.min(tBall, tTotal) : tTotal * 0.32;

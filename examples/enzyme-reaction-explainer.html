@@ -384,14 +384,14 @@
       <div class="readouts">
         <div class="readout">
           <span class="k">Reaction Speed</span>
-          <span class="v" id="outRate">89% of V_max</span>
+          <span class="v" id="outRate">89% of V<sub>max</sub></span>
         </div>
         <div class="readout">
           <span class="k">Active-Site Shape</span>
           <span class="v" id="outState">Intact (Locked Fit)</span>
         </div>
         <div class="readout">
-          <span class="k">Energy Hurdle (E_a)</span>
+          <span class="k">Energy Hurdle (E<sub style="text-transform:none">a</sub>)</span>
           <span class="v" id="outEa">29 kJ/mol (vs 75)</span>
         </div>
         <div class="readout warn-card">
@@ -461,13 +461,13 @@
         <tbody>
           <tr>
             <td><strong>Energy Change (&Delta;G)</strong></td>
-            <td class="mono">&Delta;G_enzyme = &Delta;G_uncatalyzed</td>
-            <td>Enzymes lower the hill height (<code>E_a</code>); they never change the starting reactant energy or ending product energy.</td>
+            <td class="mono">&Delta;G<sub>enzyme</sub> = &Delta;G<sub>uncatalyzed</sub></td>
+            <td>Enzymes lower the hill height (<code>E<sub>a</sub></code>); they never change the starting reactant energy or ending product energy.</td>
           </tr>
           <tr>
             <td><strong>Substrate Saturation</strong></td>
-            <td class="mono">v = (V_max * [S]) / (K_m + [S])</td>
-            <td>Adding substrate speeds reactions until every active site is busy (<strong>saturation</strong> at <code>V_max</code>). Past that plateau, only adding more enzyme raises speed.</td>
+            <td class="mono">v = (V<sub>max</sub> &times; [S]) / (K<sub>m</sub> + [S])</td>
+            <td>Adding substrate speeds reactions until every active site is busy (<strong>saturation</strong> at <code>V<sub>max</sub></code>). Past that plateau, only adding more enzyme raises speed.</td>
           </tr>
           <tr>
             <td><strong>Organelle pH Tuning</strong></td>
@@ -488,7 +488,7 @@
       </div>
       <div class="trap-item">
         <strong>Trap 2: Claiming enzymes "give energy to the reaction" or change &Delta;G</strong>
-        <p>Enzymes are reusable catalysts, never fuel. Both the start ledge and finish ledge on the energy graph stay at identical heights; only the peak hurdle <code>E_a</code> drops.</p>
+        <p>Enzymes are reusable catalysts, never fuel. Both the start ledge and finish ledge on the energy graph stay at identical heights; only the peak hurdle <code>E<sub>a</sub></code> drops.</p>
       </div>
       <div class="trap-item">
         <strong>Trap 3: Assuming every enzyme works best at neutral pH 7</strong>
@@ -504,7 +504,7 @@
         <div class="quiz-q">1. A student chills human salivary amylase to 2 &deg;C (rate drops near zero), then warms the same tube back to 37 &deg;C. What happens?</div>
         <div class="quiz-opts">
           <button type="button" class="quiz-opt" data-idx="0">A. Rate stays zero because freezing permanently denatured the active site.</button>
-          <button type="button" class="quiz-opt" data-idx="1">B. Rate doubles past normal V_max because the enzyme stored extra activation energy.</button>
+          <button type="button" class="quiz-opt" data-idx="1">B. Rate doubles past normal V<sub>max</sub> because the enzyme stored extra activation energy.</button>
           <button type="button" class="quiz-opt" data-idx="2">C. Rate rebounds to normal 37 &deg;C speed because cold only slowed molecular collisions.</button>
         </div>
         <div class="quiz-feedback">
@@ -513,7 +513,7 @@
       </div>
 
       <div class="quiz-card" data-correct="1">
-        <div class="quiz-q">2. When a reaction reaches substrate saturation (V_max plateau) at optimal temperature and pH, which change will increase bubbles per minute?</div>
+        <div class="quiz-q">2. When a reaction reaches substrate saturation (V<sub>max</sub> plateau) at optimal temperature and pH, which change will increase bubbles per minute?</div>
         <div class="quiz-opts">
           <button type="button" class="quiz-opt" data-idx="0">A. Pouring in twice as much substrate.</button>
           <button type="button" class="quiz-opt" data-idx="1">B. Adding more enzyme molecules to provide open active sites.</button>
@@ -527,12 +527,12 @@
       <div class="quiz-card" data-correct="0">
         <div class="quiz-q">3. On an energy diagram comparing the same reaction with and without an enzyme, which arrow shrinks when the enzyme is present?</div>
         <div class="quiz-opts">
-          <button type="button" class="quiz-opt" data-idx="0">A. The climb from reactants up to the transition-state peak (activation energy, E_a).</button>
+          <button type="button" class="quiz-opt" data-idx="0">A. The climb from reactants up to the transition-state peak (activation energy, E<sub>a</sub>).</button>
           <button type="button" class="quiz-opt" data-idx="1">B. The net vertical drop between reactants and final products (&Delta;G).</button>
           <button type="button" class="quiz-opt" data-idx="2">C. The starting potential energy of the reactants.</button>
         </div>
         <div class="quiz-feedback">
-          <strong>Why A is right:</strong> Enzymes stabilize the transition state, shrinking the activation energy hurdle <code>E_a</code> while leaving starting reactant energy, product energy, and overall <code>&Delta;G</code> untouched.
+          <strong>Why A is right:</strong> Enzymes stabilize the transition state, shrinking the activation energy hurdle <code>E<sub>a</sub></code> while leaving starting reactant energy, product energy, and overall <code>&Delta;G</code> untouched.
         </div>
       </div>
     </div>
@@ -600,7 +600,7 @@
     var foldIntegrity = Math.min(temp > 39 ? fT : 1, fP);
     var totalRate = Math.round(100 * fT * fP * fS);
 
-    document.getElementById("outRate").textContent = totalRate + "% of V_max";
+    document.getElementById("outRate").innerHTML = totalRate + "% of V<sub>max</sub>";
     if (foldIntegrity < 0.25) {
       document.getElementById("outState").textContent = "Denatured (Unfolded)";
     } else if (foldIntegrity < 0.72) {
@@ -617,8 +617,8 @@
     else if (fP < 0.7) limitText = "pH Charge Mismatch";
     else if (temp < 25) limitText = "Slow Cold Collisions";
     else if (sub < 35) limitText = "Low Substrate Supply";
-    else limitText = "Near Saturation (V_max)";
-    document.getElementById("outLimit").textContent = limitText;
+    else limitText = "Near Saturation (V<sub>max</sub>)";
+    document.getElementById("outLimit").innerHTML = limitText;
 
     var W = canvas.width, H = canvas.height;
     ctx.clearRect(0, 0, W, H);
